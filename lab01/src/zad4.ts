@@ -1,6 +1,33 @@
-type task = () => Promise<string>;
+type Task = () => Promise<string>;
 
-function processQueue(tasks: task[], maxConcurrent: any) {}
+async function processQueue(tasks: Task[], maxConcurrent: number): Promise<string[]> {
+  const results: string[] = [];
+  const running: Promise<void>[] = [];
+
+  for (const task of tasks) {
+    const promise = task().then((result) => {
+      results.push(result);
+    });
+
+    running.push(promise);
+
+    if (running.length >= maxConcurrent) {
+      await Promise.race(running);
+      for (let i = running.length - 1; i >= 0; i--) {
+        if (
+          await Promise.resolve(running[i]).then(
+            () => true,
+            () => true
+          )
+        ) {
+          running.splice(i, 1);
+        }
+      }
+    }
+  }
+  await Promise.all(running);
+  return results;
+}
 
 const tasks = [
   async () => {
@@ -20,3 +47,8 @@ const tasks = [
     return "Task 4 done after 0.7s";
   },
 ];
+
+processQueue(tasks, 2).then((results) => {
+  console.log("Wyniki w kolejności zakończenia:");
+  console.log(results);
+});
