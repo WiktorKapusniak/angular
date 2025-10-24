@@ -1,0 +1,18 @@
+<h1>Lista Produktów</h1>
+<div>
+  <input type="text" name="todo" id="todo" placeholder="Dodaj Produkt" [(ngModel)]="todo" />
+  <button (click)="addTodo()">Dodaj</button>
+</div>
+
+@if (alert === 1){
+<div>
+  <app-alert> Nie można dodać produktu bez nazwy</app-alert>
+  <button (click)="rmAlert()">X</button>
+</div>
+
+} @if (alert === 2){
+<div>
+  <app-alert> Nie można dodać kolejnego produktu {{ todo }}</app-alert>
+  <button (click)="rmAlert()">X</button>
+</div>
+}

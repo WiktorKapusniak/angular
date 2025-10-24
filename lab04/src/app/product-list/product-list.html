@@ -1,0 +1,9 @@
+@for (todo of todos; track $index){
+<div class="produkty">
+  {{ $index + 1 }}. {{ todo }}
+  <button (click)="rmTodo($index)">Usuń</button>
+</div>
+
+} @empty {
+<div>Brak produktów</div>
+}
