@@ -1,0 +1,10 @@
+@for (todo of todos; track $index) {
+<div>
+  <input type="checkbox" [(ngModel)]="todo.done" />
+  <span [class.strikethrough]="todo.done">{{ todo.name }}</span>
+  <button id="delete" (click)="removeTodo($index)">Usuń</button>
+</div>
+}
+<div>
+  <button id="clearAll" (click)="clearList()">Usuń Wszystkie</button>
+</div>
