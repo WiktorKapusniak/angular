@@ -1,0 +1,11 @@
+@if (control && control.touched) { @if (control.errors?.['required']) {
+<div class="red">Pole jest wymagane</div>
+} @if(control.errors?.['minlength']) {
+<div class="red">Minimalna długość wynosi 3</div>
+} @if(control.errors?.['notFirstLetter']) {
+<div class="red">Pierwsza litera musi być wielka</div>
+} @if(control.errors?.['pattern']) {
+<div class="red">Niepoprawny format</div>
+}@if(control.errors?.['maxlength']){
+<div class="red">Maksymalna długość wynosi 5</div>
+}}

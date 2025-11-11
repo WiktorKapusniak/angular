@@ -1,0 +1,133 @@
+<p>Dodaj Użytkownika:</p>
+<form #form="ngForm" (ngSubmit)="onSubmit(form)">
+  <div class="form-group">
+    <label for="Imie">Imię</label>
+    <input
+      type="text"
+      id="imie"
+      name="imie"
+      [(ngModel)]="user.imie"
+      required
+      appFirstLetter
+      minlength="3"
+      pattern="[A-Za-z]*"
+    />
+    <app-validators-message [control]="form.controls['imie']"></app-validators-message>
+
+    <label for="Nazwisko">Nazwisko</label>
+    <input
+      type="text"
+      id="nazwisko"
+      name="nazwisko"
+      [(ngModel)]="user.nazwisko"
+      required
+      appFirstLetter
+      minlength="3"
+      pattern="[A-Za-z]*"
+    />
+    <app-validators-message [control]="form.controls['nazwisko']"></app-validators-message>
+  </div>
+  <div class="form-group">
+    <label for="Numer Telefonu">Numer Telefonu</label>
+    <input
+      type="text"
+      id="numerTelefonu"
+      name="numerTelefonu"
+      [(ngModel)]="user.numerTelefonu"
+      required
+      pattern="[0-9]*"
+      minlength="9"
+      maxlength="9"
+    />
+    @if (form.controls['numerTelefonu'] && form.controls['numerTelefonu'].touched) { @if
+    (form.controls['numerTelefonu'].errors?.['minlength'] ||
+    form.controls['numerTelefonu'].errors?.['maxlength']){
+    <div class="red">Numer telefonu musi mieć dokładnie 9 cyfr</div>
+    } @if(form.controls['numerTelefonu'].errors?.['required']){
+    <div class="red">Pole jest wymagane</div>
+    } @if(form.controls['numerTelefonu'].errors?.['pattern']){
+    <div class="red">Numer telefonu może zawierać tylko cyfry</div>
+    }}
+
+    <label for="Rok Urodzenia">Rok Urodzenia</label>
+    <input
+      type="number"
+      id="rokUrodzenia"
+      name="rokUrodzenia"
+      [(ngModel)]="user.rokUrodzenia"
+      required
+    />
+    @if (form.controls['rokUrodzenia'] && form.controls['rokUrodzenia'].touched) { @if
+    (form.controls['rokUrodzenia'].errors?.['required']){
+    <div class="red">Pole jest wymagane</div>
+    } @if (form.value.rokUrodzenia && !checkYear(form.value.rokUrodzenia)){
+    <div class="red">Niepoprawny rok urodzenia</div>
+    } }
+  </div>
+  <div ngModelGroup="address">
+    <div class="form-group">
+      <label for="Ulica">Ulica</label>
+      <input
+        type="text"
+        id="ulica"
+        name="ulica"
+        [(ngModel)]="user.address.ulica"
+        required
+        minlength="3"
+        #ulicaFormControl="ngModel"
+      />
+      <app-validators-message [control]="ulicaFormControl.control"></app-validators-message>
+
+      <label for="Numer Domu">Numer Domu</label>
+      <input
+        type="text"
+        id="numerDomu"
+        name="numerDomu"
+        [(ngModel)]="user.address.numerDomu"
+        required
+        maxlength="5"
+        #numerDomuFormControl="ngModel"
+      />
+      <app-validators-message [control]="numerDomuFormControl.control"></app-validators-message>
+
+      <label for="Numer Miekszania">Numer Mieszkania</label>
+      <input
+        type="text"
+        id="numerMieszkania"
+        name="numerMieszkania"
+        [(ngModel)]="user.address.numerMieszkania"
+        maxlength="5"
+        #numerMieszkaniaFormControl="ngModel"
+      />
+      <app-validators-message
+        [control]="numerMieszkaniaFormControl.control"
+      ></app-validators-message>
+    </div>
+    <div class="form-group">
+      <label for="Kod Pocztowy">Kod Pocztowy</label>
+      <input
+        type="text"
+        id="kodPocztowy"
+        name="kodPocztowy"
+        [(ngModel)]="user.address.kodPocztowy"
+        required
+        pattern="^[0-9]{2}-[0-9]{3}$"
+        #kodPocztowyFormControl="ngModel"
+      />
+      <app-validators-message [control]="kodPocztowyFormControl.control"></app-validators-message>
+
+      <label for="Miasto">Miasto</label>
+      <input
+        type="text"
+        id="miasto"
+        name="miasto"
+        [(ngModel)]="user.address.miasto"
+        required
+        minlength="3"
+        #miastoFormControl="ngModel"
+      />
+      <app-validators-message [control]="miastoFormControl.control"></app-validators-message>
+    </div>
+  </div>
+  <button type="submit" [disabled]="form.invalid">Submit</button>
+</form>

@@ -1,0 +1,14 @@
+@if (users.length>0) { @for (user of users; track $index) {
+<div class="user-container">
+  <div>{{ user.imie }} {{ user.nazwisko }} (Numer telefonu: {{ user.numerTelefonu }})</div>
+  <div>Rok urodzenia: {{ user.rokUrodzenia }}</div>
+  <div>
+    {{ user.address.ulica }} {{ user.address.numerDomu }}/{{ user.address.numerMieszkania }},
+    {{ user.address.kodPocztowy }}
+    {{ user.address.miasto }}
+  </div>
+  <button (click)="deleteUser($index)">Usuń</button>
+</div>
+} }@else{
+<p>Brak użytkowników</p>
+}
