@@ -1,0 +1,9 @@
+<div class="buttons">
+  <button (click)="CreateClock()">Utwórz zegar</button>
+  <button (click)="DestroyClock()">Usuń zegar</button>
+</div>
+<p>Aktualny format godziny: {{ format }}-godzinny</p>
+<button (click)="ToggleFormat()">Zmień format</button>
+@if (isClockVisible){
+<app-clock [format]="format"></app-clock>
+}
