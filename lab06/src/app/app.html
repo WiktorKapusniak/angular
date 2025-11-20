@@ -5,5 +5,7 @@
 <p>Aktualny format godziny: {{ format }}-godzinny</p>
 <button (click)="ToggleFormat()">Zmień format</button>
 @if (isClockVisible){
-<app-clock [format]="format"></app-clock>
+<app-clock [format]="format" #clockRef></app-clock>
+} @if(!isClockVisible){
+<h3>Ostatnio wyświetlana godzina: {{ lastClockHour }}</h3>
 }

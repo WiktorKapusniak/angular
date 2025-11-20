@@ -1,0 +1,13 @@
+<p>Mini Blog</p>
+<div>
+  @if(!isFormVisible){
+  <button (click)="form()">Add post</button>
+  } @if (isFormVisible){
+  <app-post-form></app-post-form>
+  <button (click)="addPost()">Add</button>
+  }
+</div>
+<div>
+  <p>Lista postów</p>
+  <div></div>
+</div>
