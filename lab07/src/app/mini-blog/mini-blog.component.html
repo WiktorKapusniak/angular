@@ -4,10 +4,22 @@
   <button (click)="form()">Add post</button>
   } @if (isFormVisible){
   <app-post-form></app-post-form>
-  <button (click)="addPost()">Add</button>
   }
 </div>
 <div>
   <p>Lista postów</p>
-  <div></div>
+  <div>
+    @for (post of posts; track $index) {
+    <div class="post">
+      <h2>{{ post.title | uppercase }}</h2>
+      <a>Data utworzenia: {{ post.createdAt }}</a>
+      <h3>{{ post.content }}</h3>
+      <a>Data modyfikacji {{ post.updatedAt }}</a>
+      <div>
+        <button>Edytuj</button>
+        <button>Usuń</button>
+      </div>
+    </div>
+    }
+  </div>
 </div>

@@ -1,6 +1,6 @@
-export interface PostInterface {
-  title: string;
-  content: string;
-  dateOfCreation: Date;
-  dateOfModification?: Date;
+import { FormControl } from '@angular/forms';
+
+export interface FormInterface {
+  title: FormControl<string | null>;
+  content: FormControl<string | null>;
 }
