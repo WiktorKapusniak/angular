@@ -3,23 +3,39 @@
   @if(!isFormVisible){
   <button (click)="form()">Add post</button>
   } @if (isFormVisible){
-  <app-post-form></app-post-form>
+  <app-post-form [kind]="'post'" (updated)="refresh()"></app-post-form>
   }
 </div>
 <div>
   <p>Lista postów</p>
   <div>
-    @for (post of posts; track $index) {
+    @for (post of paginatedPosts; track $index) {
     <div class="post">
       <h2>{{ post.title | uppercase }}</h2>
       <a>Data utworzenia: {{ post.createdAt }}</a>
       <h3>{{ post.content }}</h3>
       <a>Data modyfikacji {{ post.updatedAt }}</a>
       <div>
-        <button>Edytuj</button>
+        <button (click)="edit(post.id)">Edytuj</button>
+        @if (editingPostId === post.id) {
+        <app-post-form
+          [kind]="'edit'"
+          [id]="post.id"
+          (updated)="refresh(); closeEdit()"
+        ></app-post-form>
+        }
         <button>Usuń</button>
       </div>
     </div>
     }
   </div>
+</div>
+<div class="pagination">
+  <button (click)="currentPage = currentPage - 1" [disabled]="currentPage === 1">Prev</button>
+
+  <span>Strona {{ currentPage }} z {{ totalPages }}</span>
+
+  <button (click)="currentPage = currentPage + 1" [disabled]="currentPage === totalPages">
+    Next
+  </button>
 </div>

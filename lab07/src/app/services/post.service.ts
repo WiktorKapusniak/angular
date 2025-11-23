@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Post } from '../interfaces/post.interface';
+import { editPostInterface } from '../interfaces/editPostInterface';
 @Injectable({
   providedIn: 'root',
 })
@@ -17,5 +18,18 @@ export class PostService {
     const posts = this.getPosts();
     posts.push(post);
     this.savePosts(posts);
+  }
+  editPost(editedPost: editPostInterface): void {
+    const posts = this.getPosts();
+    const index = posts.findIndex((post) => post.id === editedPost.id);
+    if (index !== -1) {
+      posts[index] = {
+        ...posts[index],
+        title: editedPost.title,
+        content: editedPost.content,
+        updatedAt: new Date().toISOString(),
+      };
+      this.savePosts(posts);
+    }
   }
 }
