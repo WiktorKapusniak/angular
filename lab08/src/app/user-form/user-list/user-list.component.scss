@@ -1,0 +1,15 @@
+.user {
+  border: 1px solid #000000;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.address-card {
+  border: 1px solid #000000;
+  padding: 5px;
+  margin-bottom: 5px;
+}
+.addresses {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}

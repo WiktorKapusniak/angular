@@ -1,0 +1,23 @@
+@for (user of users; track $index) {
+<div class="user">
+  <h3>{{ user.firstName }} {{ user.lastName }} ({{ user.email }})</h3>
+  @if(user.addresses.length>0){
+  <h3>Adres:</h3>
+  <div class="addresses">
+    @for (address of user.addresses; track $index) {
+    <div class="address-card">
+      <p>{{ address.street }}</p>
+      <p>{{ address.postalCode }} {{ address.city }}</p>
+      <button (click)="removeAddress($index)">Usuń</button>
+    </div>
+    }
+  </div>
+
+  }
+
+  <div>
+    <button (click)="removeUser($index)">Usuń</button>
+    <button (click)="editUser($index)">Edytuj</button>
+  </div>
+</div>
+}

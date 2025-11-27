@@ -1,0 +1,45 @@
+<h1>Dodaj użytkownika</h1>
+<div>
+  <form [formGroup]="userForm">
+    <h2>Dane użytkonwnika</h2>
+    <div class="user-form">
+      <div>
+        <label for="firstName">Imię</label>
+        <input type="text" name="firstName" id="firstName" formControlName="firstName" />
+      </div>
+      <div>
+        <label for="lastName">Nazwisko</label>
+        <input type="text" name="lastName" id="lastName" formControlName="lastName" />
+      </div>
+      <div>
+        <label for="email">E-mail</label>
+        <input type="text" name="email" id="email" formControlName="email" />
+      </div>
+    </div>
+    <h2>Adres</h2>
+    <div formArrayName="addresses">
+      @for(addressFormGroup of userForm.controls.addresses.controls; track addressFormGroup; let
+      index = $index){
+      <div [formGroup]="addressFormGroup" class="user-form">
+        <div>
+          <label for="street">Ulica</label>
+          <input type="text" name="street" id="street" formControlName="street" />
+        </div>
+        <div>
+          <label for="city">Miasto</label>
+          <input type="text" name="city" id="city" formControlName="city" />
+        </div>
+        <div>
+          <label for="postalCode">Kod pocztowy</label>
+          <input type="text" name="postalCode" id="postalCode" formControlName="postalCode" />
+        </div>
+
+        <button (click)="removeAddress(index)">-</button>
+      </div>
+      }
+      <button (click)="addAddress()">Dodaj adres</button>
+    </div>
+  </form>
+  <button (click)="submit()" [disabled]="userForm.invalid">Dodaj użytkownika</button>
+</div>
+<app-user-list [users]="users"></app-user-list>
