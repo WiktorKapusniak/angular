@@ -20,7 +20,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.sub = this.CurrentUserServiceService.getUserObservable().subscribe((res) => {
-      console.log('navbar user', res);
       this.user = res;
     });
   }

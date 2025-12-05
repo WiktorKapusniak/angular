@@ -19,9 +19,9 @@ export class RandomNumberComponent implements OnInit {
   test(): void {
     interval(1000)
       .pipe(
+        take(5),
         map(() => this.generateRandomNumber()),
         tap((value) => console.log('Wylosowana liczba:', value)),
-        take(5),
         toArray(),
         tap((res) => console.log(res))
       )

@@ -18,7 +18,7 @@ export class UserFormComponent implements OnInit {
     email: new FormControl('', [Validators.required, Validators.email]),
   });
   submit(): void {
-    const user: User = this.userForm.getRawValue();
+    const user: User = this.userForm.value as User;
     this.CurrentUserService.newUser(user);
   }
 }

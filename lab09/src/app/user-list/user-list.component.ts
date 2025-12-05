@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { forkJoin, map, Observable, Subscription } from 'rxjs';
+import { delay, forkJoin, map, Observable, Subscription } from 'rxjs';
 import { v4 as uuid } from 'uuid';
+import { Child } from '../interfaces/Child';
 @Component({
   selector: 'app-user-list',
   imports: [],
@@ -8,7 +9,7 @@ import { v4 as uuid } from 'uuid';
   styleUrl: './user-list.component.scss',
 })
 export class UserListComponent implements OnInit {
-  protected userList: any = undefined;
+  protected userList: Child[] = [];
   sub!: Subscription;
 
   generateRandomNumber(): number {
@@ -36,57 +37,50 @@ export class UserListComponent implements OnInit {
 
   getAdult(): Observable<any> {
     return new Observable((sub) => {
-      const randomTime = this.generateRandomNumber();
-      console.log(randomTime);
-      setTimeout(() => {
-        const child1 = {
-          id: uuid(),
-          name: 'Tom',
-          surname: 'Brown',
-        };
-        const child2 = {
-          id: uuid(),
-          name: 'Lucy',
-          surname: 'Davis',
-        };
-        const child3 = {
-          id: uuid(),
-          name: 'Emma',
-          surname: 'Wilson',
-        };
-        const childList = [child1, child2, child3];
-        sub.next(childList);
-        sub.complete();
-      }, randomTime);
-    });
+      const child1 = {
+        id: uuid(),
+        name: 'Tom',
+        surname: 'Brown',
+      };
+      const child2 = {
+        id: uuid(),
+        name: 'Lucy',
+        surname: 'Davis',
+      };
+      const child3 = {
+        id: uuid(),
+        name: 'Emma',
+        surname: 'Wilson',
+      };
+      const childList = [child1, child2, child3];
+      sub.next(childList);
+      sub.complete();
+    }).pipe(delay(this.generateRandomNumber()));
   }
+
   getChild(): Observable<any> {
     return new Observable((sub) => {
-      const randomTime = this.generateRandomNumber();
-      console.log(randomTime);
-      setTimeout(() => {
-        const adult1 = {
-          id: uuid(),
-          name: 'John',
-          surname: 'Doe',
-          profession: 'Developer',
-        };
-        const adult2 = {
-          id: uuid(),
-          name: 'Jane',
-          surname: 'Smith',
-          profession: 'Designer',
-        };
-        const adult3 = {
-          id: uuid(),
-          name: 'Alice',
-          surname: 'Johnson',
-          profession: 'Manager',
-        };
-        const adultList = [adult1, adult2, adult3];
-        sub.next(adultList);
-        sub.complete();
-      }, randomTime);
-    });
+      const adult1 = {
+        id: uuid(),
+        name: 'John',
+        surname: 'Doe',
+        profession: 'Developer',
+      };
+      const adult2 = {
+        id: uuid(),
+        name: 'Jane',
+        surname: 'Smith',
+        profession: 'Designer',
+      };
+      const adult3 = {
+        id: uuid(),
+        name: 'Alice',
+        surname: 'Johnson',
+        profession: 'Manager',
+      };
+      const adultList = [adult1, adult2, adult3];
+      sub.next(adultList);
+      sub.complete();
+    }).pipe(delay(this.generateRandomNumber()));
   }
 }
