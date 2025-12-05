@@ -1,0 +1,6 @@
+<p>Lista Osób:</p>
+<div class="user-list">
+  @for (user of userList; track $index) {
+  <p>{{ $index + 1 }}. {{ user.name }} {{ user.surname }}</p>
+  }
+</div>
