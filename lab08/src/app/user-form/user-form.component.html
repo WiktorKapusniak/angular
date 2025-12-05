@@ -42,4 +42,4 @@
   </form>
   <button (click)="submit()" [disabled]="userForm.invalid">Dodaj użytkownika</button>
 </div>
-<app-user-list [users]="users"></app-user-list>
+<app-user-list [listChange]="listChange"></app-user-list>
