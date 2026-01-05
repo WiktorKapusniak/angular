@@ -8,17 +8,17 @@ const jwt = require("jsonwebtoken");
 
 router.post("/login", async (req, res) => {
   try {
-    const { username, password } = req.body;
-    if (!username || !password) {
-      return res.status(400).json({ message: "Username and password are required" });
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ message: "Email and password are required" });
     }
-    const user = await User.findOne({ username });
+    const user = await User.findOne({ email });
     if (!user || !(await verifyPassword(password, user.password))) {
-      return res.status(401).json({ message: "Invalid username or password" });
+      return res.status(401).json({ message: "Invalid email or password" });
     }
     const payload = {
       id: user._id,
-      username: user.username,
+      email: user.email,
       role: user.role,
     };
     const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "1h" });
@@ -34,18 +34,18 @@ router.post("/login", async (req, res) => {
 
 router.post("/register", async (req, res) => {
   try {
-    const { username, email, password } = req.body;
-    if (!username || !email || !password) {
-      return res.status(400).json({ message: "Username, email and password are required" });
+    const { email, password, pesel } = req.body;
+    if (!email || !password || !pesel) {
+      return res.status(400).json({ message: "Email, password and pesel are required" });
     }
-    const existingUser = await User.findOne({ $or: [{ username }, { email }] });
+    const existingUser = await User.findOne({ $or: [{ email }, { pesel }] });
     if (existingUser) {
-      return res.status(409).json({ message: "Username or email already in use" });
+      return res.status(409).json({ message: "Email or pesel already in use" });
     }
     const newUser = new User({
-      username,
-      password: await hashPassword(password),
       email,
+      password: await hashPassword(password),
+      pesel,
       createdAt: new Date(),
     });
     await newUser.save();

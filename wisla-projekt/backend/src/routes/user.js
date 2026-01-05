@@ -15,21 +15,19 @@ router.get("/:id", async (req, res) => {
     }
 
     res.json({
-      username: user.username,
+      id: user._id,
       email: user.email,
-      createdAt: user.createdAt,
+      pesel: user.pesel,
       role: user.role,
-      Banned: user.Banned,
-      approved: user.approved,
-      currentPage: user.currentPage,
+      createdAt: user.createdAt,
     });
   } catch (err) {
-    console.error("Get /:username error:", err);
+    console.error("Get /:id error:", err);
     res.status(500).json({ message: "Server error" });
   }
 });
 
-router.patch("/:id", async (req, res) => {
+router.put("/:id", async (req, res) => {
   try {
     const { id } = req.params;
     const user = await User.findById(id);
@@ -40,12 +38,13 @@ router.patch("/:id", async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
     const body = req.body;
-    if (body.username) user.username = body.username;
+    if (body.email) user.email = body.email;
     if (body.password) user.password = await hashPassword(body.password);
+    if (body.pesel) user.pesel = body.pesel;
     await user.save();
     res.json({ message: "User updated successfully" });
   } catch (err) {
-    console.error("Patch /:username error:", err);
+    console.error("Put /:id error:", err);
     res.status(500).json({ message: "Server error" });
   }
 });

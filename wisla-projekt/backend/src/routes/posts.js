@@ -12,7 +12,11 @@ router.get("/topics/:topicId/posts", loadTopic, async (req, res) => {
     const { page = 1, limit = 20 } = req.query;
     const skip = (page - 1) * limit;
 
-    const posts = await Post.find({ topic: topic._id, deleted: false }).populate("author", "username").skip(skip).limit(parseInt(limit)).sort({ createdAt: -1 });
+    const posts = await Post.find({ topic: topic._id, deleted: false })
+      .populate("author", "email")
+      .skip(skip)
+      .limit(parseInt(limit))
+      .sort({ createdAt: -1 });
 
     const total = await Post.countDocuments({ topic: topic._id, deleted: false });
 
@@ -53,7 +57,7 @@ router.post("/topics/:topicId/posts", loadTopic, checkIfBlockedInTopic, async (r
     await newPost.save();
     const io = req.app.get("io");
 
-    const populatedPost = await Post.findById(newPost._id).populate("author", "username");
+    const populatedPost = await Post.findById(newPost._id).populate("author", "email");
     io.to(`subtopic-${parentTopic._id}`).emit("newPost", {
       newPost: populatedPost,
     });

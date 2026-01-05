@@ -38,7 +38,12 @@ router.get("/", async (req, res) => {
       query.parentTopic = null;
     }
 
-    const topics = await Topic.find(query).populate("mainModerator", "username").populate("moderators", "username").skip(skip).limit(parseInt(limit)).sort({ createdAt: -1 });
+    const topics = await Topic.find(query)
+      .populate("mainModerator", "email")
+      .populate("moderators", "email")
+      .skip(skip)
+      .limit(parseInt(limit))
+      .sort({ createdAt: -1 });
 
     const total = await Topic.countDocuments(query);
 
@@ -61,7 +66,10 @@ router.get("/", async (req, res) => {
 router.get("/:id/subtopics", async (req, res) => {
   try {
     const { id } = req.params;
-    const subtopics = await Topic.find({ parentTopic: id, isHidden: false }).populate("mainModerator", "username").populate("moderators", "username").sort({ createdAt: -1 });
+    const subtopics = await Topic.find({ parentTopic: id, isHidden: false })
+      .populate("mainModerator", "email")
+      .populate("moderators", "email")
+      .sort({ createdAt: -1 });
     res.json(subtopics);
   } catch (err) {
     console.error("GET /:id/subtopics error:", err);
@@ -73,7 +81,7 @@ router.get("/:id/subtopics", async (req, res) => {
 router.get("/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const topic = await Topic.findById(id).populate("mainModerator", "username").populate("moderators", "username");
+    const topic = await Topic.findById(id).populate("mainModerator", "email").populate("moderators", "email");
     if (!topic || topic.isHidden) {
       return res.status(404).json({ message: "Topic not found" });
     }
