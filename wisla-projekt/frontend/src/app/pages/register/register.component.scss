@@ -1,0 +1,18 @@
+.register-container {
+  align-items: center;
+  animation: slow-zoom 20s infinite alternate;
+  background: linear-gradient(rgb(30 58 138 / 75%), rgb(37 99 235 / 75%)), url('/stadion.jpeg') center/cover no-repeat;
+  background-size: 120%;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 1rem;
+  position: relative;
+
+  @keyframes slow-zoom {
+    to {
+      background-size: 10 0%;
+    }
+  }
+}

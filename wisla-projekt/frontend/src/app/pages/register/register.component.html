@@ -1,0 +1,74 @@
+<div class="register-container">
+  <p-card class="register-card">
+    <ng-template pTemplate="header">
+      <div class="card-header">
+        <h2>Utwórz Konto</h2>
+      </div>
+    </ng-template>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-field">
+        <p-floatlabel>
+          <input
+            pInputText
+            id="email"
+            formControlName="email"
+            [class.ng-invalid]="email.invalid && email.touched"
+            autocomplete="email"
+          />
+          <label for="email">Email</label>
+        </p-floatlabel>
+        @if (email.invalid && email.touched) {
+        <small class="error-message">
+          @if (email.errors?.['required']) {
+          <span>Email jest wymagany</span>
+          } @if (email.errors?.['email']) {
+          <span>Nieprawidłowy format email</span>
+          }
+        </small>
+        }
+      </div>
+
+      <div class="form-field">
+        <p-floatlabel>
+          <p-password
+            id="password"
+            formControlName="password"
+            [feedback]="false"
+            [toggleMask]="true"
+            [class.ng-invalid]="password.invalid && password.touched"
+            autocomplete="current-password"
+          />
+          <label for="password">Hasło</label>
+        </p-floatlabel>
+        @if (password.invalid && password.touched) {
+        <small class="error-message">
+          @if (password.errors?.['required']) {
+          <span>Hasło jest wymagane</span>
+          } @if (password.errors?.['minlength']) {
+          <span>Hasło musi mieć min. 6 znaków</span>
+          }
+        </small>
+        }
+      </div>
+
+      @if (errorMessage) {
+      <div class="error-banner">
+        {{ errorMessage }}
+      </div>
+      }
+
+      <p-button
+        type="submit"
+        label="Zaloguj się"
+        [loading]="isLoading"
+        [disabled]="loginForm.invalid"
+        styleClass="w-full"
+      />
+
+      <div class="register-link">
+        <span>Nie masz konta?</span>
+        <a routerLink="/register">Zarejestruj się</a>
+      </div>
+    </form>
+  </p-card>
+</div>

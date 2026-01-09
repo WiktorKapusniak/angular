@@ -1,3 +1,26 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: '',
+    redirectTo: '/login',
+    pathMatch: 'full',
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./pages/register/register.component').then((m) => m.RegisterComponent),
+  },
+  // {
+  //   path: 'home',
+  //   loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
+  //   // canActivate: [authGuard], // Dodasz później gdy zrobisz guard
+  // },
+  {
+    path: '**',
+    redirectTo: '/page-not-found', // Każda nieznana ścieżka → login (można też /page-not-found)
+  },
+];
