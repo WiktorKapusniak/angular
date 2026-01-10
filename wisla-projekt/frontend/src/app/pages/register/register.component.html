@@ -2,10 +2,11 @@
   <p-card class="register-card">
     <ng-template pTemplate="header">
       <div class="card-header">
-        <h2>Utwórz Konto</h2>
+        <h2>Rejestracja</h2>
+        <p>Utwórz Konto</p>
       </div>
     </ng-template>
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
       <div class="form-field">
         <p-floatlabel>
           <input
@@ -30,13 +31,33 @@
 
       <div class="form-field">
         <p-floatlabel>
+          <input
+            pInputText
+            id="pesel"
+            formControlName="pesel"
+            [class.ng-invalid]="pesel.invalid && pesel.touched"
+            autocomplete="off"
+          />
+          <label for="pesel">Pesel</label>
+        </p-floatlabel>
+        @if (pesel.invalid && pesel.touched) {
+        <small class="error-message">
+          @if (pesel.errors?.['required']) {
+          <span>Pesel jest wymagany</span>
+          } @if (pesel.errors?.['pesel']) {
+          <span>Nieprawidłowy format peselu</span>
+          }
+        </small>
+        }
+      </div>
+
+      <div class="form-field">
+        <p-floatlabel>
           <p-password
             id="password"
             formControlName="password"
-            [feedback]="false"
             [toggleMask]="true"
             [class.ng-invalid]="password.invalid && password.touched"
-            autocomplete="current-password"
           />
           <label for="password">Hasło</label>
         </p-floatlabel>
@@ -51,6 +72,26 @@
         }
       </div>
 
+      <div class="form-field">
+        <p-floatlabel>
+          <p-password
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            [feedback]="false"
+            [toggleMask]="true"
+            [class.ng-invalid]="confirmPassword.invalid && confirmPassword.touched"
+          />
+          <label for="password">Powtórz hasło</label>
+        </p-floatlabel>
+        @if (password.invalid && password.touched) {
+        <small class="error-message">
+          @if (password.errors?.['required']) {
+          <span>Hasło jest wymagane</span>
+          }
+        </small>
+        }
+      </div>
+
       @if (errorMessage) {
       <div class="error-banner">
         {{ errorMessage }}
@@ -59,15 +100,15 @@
 
       <p-button
         type="submit"
-        label="Zaloguj się"
+        label="Zarejestruj się"
         [loading]="isLoading"
-        [disabled]="loginForm.invalid"
+        [disabled]="registerForm.invalid"
         styleClass="w-full"
       />
 
       <div class="register-link">
-        <span>Nie masz konta?</span>
-        <a routerLink="/register">Zarejestruj się</a>
+        <span>Masz już konto?</span>
+        <a routerLink="/login">Zaloguj się</a>
       </div>
     </form>
   </p-card>

@@ -7,6 +7,7 @@ import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { AuthService } from '../../services/auth.service';
+import { RegisterRequest } from '../../models/auth.models';
 
 @Component({
   selector: 'app-register',
@@ -34,4 +35,47 @@ export class RegisterComponent {
 
   public isLoading = false;
   public errorMessage = '';
+
+  public onSubmit(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+
+      return;
+    }
+
+    if (this.password.value !== this.confirmPassword.value) {
+      this.errorMessage = 'Powtórzone hasło nie jest zgodne.';
+
+      return;
+    }
+
+    this.authService.register(this.registerForm.value as RegisterRequest).subscribe({
+      next: (_response) => {
+        this.isLoading = false;
+        void this.router.navigate(['/login']);
+      },
+      error: (err: { error?: { message?: string } }) => {
+        this.isLoading = false;
+        this.errorMessage = err.error?.message || 'Błąd rejestracji. Sprawdź dane i spróbuj ponownie.';
+        console.error('Błąd rejestracji:', err);
+      },
+    });
+  }
+  public get email(): FormControl {
+    return this.registerForm.get('email') as FormControl;
+  }
+
+  public get pesel(): FormControl {
+    return this.registerForm.get('pesel') as FormControl;
+  }
+  public get password(): FormControl {
+    return this.registerForm.get('password') as FormControl;
+  }
+
+  public get confirmPassword(): FormControl {
+    return this.registerForm.get('confirmPassword') as FormControl;
+  }
 }
