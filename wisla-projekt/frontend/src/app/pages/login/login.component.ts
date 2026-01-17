@@ -27,8 +27,10 @@ export class LoginComponent {
   private router = inject(Router);
 
   public readonly loginForm = new FormGroup({
+    /* eslint-disable @typescript-eslint/unbound-method */
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
+    /* eslint-enable @typescript-eslint/unbound-method */
   });
 
   public isLoading = false;
@@ -47,6 +49,7 @@ export class LoginComponent {
     this.authService.login(this.loginForm.value as { email: string; password: string }).subscribe({
       next: (_response) => {
         this.isLoading = false;
+        console.log('Zalogowano pomyślnie');
         void this.router.navigate(['/home']);
       },
       error: (err: { error?: { message?: string } }) => {

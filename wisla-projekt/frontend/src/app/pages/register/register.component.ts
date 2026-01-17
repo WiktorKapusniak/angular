@@ -27,10 +27,12 @@ export class RegisterComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
   public readonly registerForm = new FormGroup({
+    /* eslint-disable @typescript-eslint/unbound-method */
     email: new FormControl('', [Validators.required, Validators.email]),
     pesel: new FormControl('', [Validators.required, Validators.pattern(/^\d{11}$/)]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
     confirmPassword: new FormControl('', [Validators.required]),
+    /* eslint-enable @typescript-eslint/unbound-method */
   });
 
   public isLoading = false;

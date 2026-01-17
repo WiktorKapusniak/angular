@@ -1,0 +1,14 @@
+<p-menubar [model]="items">
+  <ng-template pTemplate="start">
+    <img src="herb.png" alt="Herb" class="navbar-logo" routerLink="/home" />
+  </ng-template>
+  <ng-template pTemplate="end">
+    <div class="dark-mode-toggle">
+      <p-toggleswitch [(ngModel)]="isDarkMode" (onChange)="toggleDarkMode()">
+        <ng-template #handle let-checked="checked">
+          <i [ngClass]="['pi', checked ? 'pi-moon' : 'pi-sun']"></i>
+        </ng-template>
+      </p-toggleswitch>
+    </div>
+  </ng-template>
+</p-menubar>

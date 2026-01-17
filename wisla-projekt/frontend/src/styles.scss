@@ -1,3 +1,4 @@
+@import 'primeicons/primeicons.css';
 :root {
   --p-primary-50: #e3f2fd !important;
   --p-primary-100: #bbdefb !important;
@@ -12,9 +13,9 @@
   --p-primary-950: #062854 !important;
 }
 
-.dark-mode {
-  --p-primary-500: #42a5f5 !important;
-}
+// .dark-mode {
+//   --p-primary-500: #42a5f5 !important;
+// }
 
 * {
   box-sizing: border-box;

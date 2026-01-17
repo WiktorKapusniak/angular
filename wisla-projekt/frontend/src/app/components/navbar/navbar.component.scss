@@ -1,0 +1,47 @@
+.navbar-logo {
+  height: 60px;
+  cursor: pointer;
+}
+
+::ng-deep .p-menubar {
+  --p-menubar-background: var(--p-primary-500);
+  --p-menubar-border-radius: 0;
+  --p-menubar-item-focus-background: var(--p-primary-600);
+  --p-menubar-item-active-background: var(--p-primary-700);
+  --p-menubar-item-color: #fff;
+  --p-menubar-item-focus-color: #757575;
+  --p-menubar-item-gap: 1.5rem;
+  --p-menubar-border-radius: 14px;
+  --p-menubar-mobile-button-color: #fff;
+  --p-menubar-submenu-color: var(--p-text);
+  --p-menubar-item-icon-color: #fff;
+  border: none;
+  margin: 12px;
+  .p-menubar-item-content {
+    font-weight: 500;
+    transition: all 0.2s ease;
+    padding: 0.65rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-radius: 1rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  }
+  .p-menubar-item-icon {
+    transition: color 0.2s ease;
+  }
+  .p-menubar-start {
+    margin-left: 1rem;
+    transition: transform 0.2s ease;
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+  .p-menubar-end {
+    margin-right: 1rem;
+  }
+}

@@ -95,6 +95,14 @@ async function checkIfBlockedInTopic(req, res, next) {
     res.status(500).json({ message: "Server error" });
   }
 }
+function isApproved(req, res, next) {
+  isLoggedIn(req, res, () => {
+    if (!req.user.isApproved) {
+      return res.status(403).json({ message: "Forbidden: User not approved" });
+    }
+    next();
+  });
+}
 module.exports = {
   isLoggedIn,
   isAdmin,
