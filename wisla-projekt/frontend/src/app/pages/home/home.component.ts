@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-
+import { PlayerListComponent } from '../player-list/player-list.component';
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [PlayerListComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })

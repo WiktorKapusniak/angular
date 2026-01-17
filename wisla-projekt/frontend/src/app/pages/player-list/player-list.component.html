@@ -1,0 +1,51 @@
+@if (loading) {
+  <p-progress-spinner ariaLabel="loading" id="spinner" />
+}
+@if (!loading) {
+  <div class="filters">
+    <p-inputgroup>
+      <p-inputgroup-addon>
+        <i class="pi pi-user"></i>
+      </p-inputgroup-addon>
+      <input pInputText [(ngModel)]="filterUsername" placeholder="Name" />
+    </p-inputgroup>
+
+    <p-inputgroup>
+      <p-inputgroup-addon>
+        <i class="pi pi-compass"></i>
+      </p-inputgroup-addon>
+      <p-select [(ngModel)]="filterPosition" [options]="positions" optionLabel="name" placeholder="Position" />
+    </p-inputgroup>
+    <p-inputgroup>
+      <div>
+        <p-checkbox inputId="Polish" name="polish" value="Polish" [(ngModel)]="filterPolish" />
+        <label for="Polish"> Polish </label>
+      </div>
+    </p-inputgroup>
+    <p-inputgroup>
+      <button pButton type="button" label="Clear Filters" (click)="clearFilters()">
+        <p-inputgroup-addon>
+          <i class="pi pi-filter-slash"></i>
+        </p-inputgroup-addon>
+      </button>
+    </p-inputgroup>
+  </div>
+}
+<div class="players-wrapper">
+  @for (position of positions; track position) {
+    <div class="position-section">
+      <h2 class="position-title">{{ position }}</h2>
+
+      <div class="players-grid">
+        @for (player of playersByPosition[position]; track player.id) {
+          <div class="player-card">
+            <div class="player-image-wrapper">
+              <img [src]="player.photoUrl" [alt]="player.name" class="player-image" />
+            </div>
+            <div class="player-name">{{ player.name }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

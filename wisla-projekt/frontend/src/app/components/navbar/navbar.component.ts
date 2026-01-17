@@ -37,6 +37,8 @@ export class NavbarComponent implements OnInit {
 
   public ngOnInit(): void {
     const darkMode = localStorage.getItem('darkMode') === 'true';
+    this.isDarkMode = darkMode;
+
     if (darkMode) {
       document.documentElement.classList.add('dark-mode');
     }
