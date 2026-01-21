@@ -6,6 +6,8 @@ import { EmptyLayoutComponent } from './components/empty-layout/empty-layout.com
 // import { ProfileComponent } from './pages/profile/profile.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
+import { playerDataResolver } from './resolvers/player-data.resolver';
+import { PlayerDetailComponent } from './pages/player-detail/player-detail.component';
 export const routes: Routes = [
   {
     path: '',
@@ -15,8 +17,14 @@ export const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
+    canActivate: [authGuard],
     children: [
-      { path: 'home', component: HomeComponent, canActivate: [authGuard] },
+      { path: 'home', component: HomeComponent },
+      {
+        path: 'home/:playerId',
+        component: PlayerDetailComponent,
+        resolve: { playerData: playerDataResolver },
+      },
       // { path: 'profile', component: ProfileComponent },
     ],
   },

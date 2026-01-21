@@ -1,0 +1,93 @@
+.player-container {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1000px;
+  padding: 20px;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.player-name {
+  color: var(--p-primary-500);
+  font-size: 2rem;
+}
+
+.player-info {
+  flex: 1;
+}
+
+.player-name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.player-info p,
+.player-info div {
+  font-size: 0.98rem;
+}
+
+.player-image {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.social-media {
+  margin-top: 0.25rem;
+}
+
+.social-media-links {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.social-media-links a {
+  align-items: center;
+  border-radius: 999px;
+  color: var(--text);
+  display: inline-flex;
+  height: 34px;
+  justify-content: center;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+  width: 34px;
+}
+
+.social-media-links a:hover {
+  background: #a3a3a3;
+  transform: translateY(-2px);
+}
+
+.transfermarkt-url a,
+.agent a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.transfermarkt-url a:hover,
+.agent a:hover {
+  text-decoration: underline;
+}
+
+@media (width <= 768px) {
+  .player-container {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .player-photo {
+    height: 320px;
+    width: 100%;
+  }
+}

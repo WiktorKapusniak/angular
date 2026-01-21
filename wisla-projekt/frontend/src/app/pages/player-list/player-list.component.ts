@@ -1,5 +1,5 @@
 import { PlayersService } from './../../services/players.service';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { Player, PlayerRequest } from '../../models/player.model';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -9,8 +9,9 @@ import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { Select } from 'primeng/select';
 import { FormsModule } from '@angular/forms';
 import { CheckboxModule } from 'primeng/checkbox';
+import { Subject, takeUntil, throttleTime } from 'rxjs';
 
-type PlayersByPosition = Record<string, Player[]>;
+type PlayersByPosition = Partial<Record<string, Player[]>>;
 
 @Component({
   selector: 'app-player-list',
@@ -26,7 +27,10 @@ type PlayersByPosition = Record<string, Player[]>;
   templateUrl: './player-list.component.html',
   styleUrl: './player-list.component.scss',
 })
-export class PlayerListComponent implements OnInit {
+export class PlayerListComponent implements OnInit, OnDestroy {
+  private click$ = new Subject<string>();
+  private destroy$ = new Subject<void>();
+
   public filterUsername: string = '';
   public filterPosition: string = 'ALL';
   public filterPolish: boolean = false;
@@ -36,18 +40,23 @@ export class PlayerListComponent implements OnInit {
   protected positions: string[] = [];
   public loading = true;
 
+  protected positionSortOption: string = '';
+  protected positionSortOptions = [
+    { name: 'Position Ascending', value: 'position-asc' },
+    { name: 'Position Descending', value: 'position-desc' },
+  ];
+
+  protected ageSortOption: string = '';
+  protected ageSortOptions = [
+    { name: 'Age Ascending', value: 'age-asc' },
+    { name: 'Age Descending', value: 'age-desc' },
+  ];
+
   private playersService = inject(PlayersService);
   private router = inject(Router);
 
-  private configName(player_name: string): string {
-    return player_name
-      .toUpperCase()
-      .trim()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/Ł/g, 'L')
-      .replace(/ł/g, 'l')
-      .replace(/\s+/g, '_');
+  public onPlayerClick(playerId: string): void {
+    this.click$.next(playerId);
   }
 
   public clearFilters(): void {
@@ -56,7 +65,6 @@ export class PlayerListComponent implements OnInit {
   private groupPlayersByPosition(players: Player[]): void {
     this.playersByPosition = players.reduce((acc: PlayersByPosition, player) => {
       const position = player.position || 'OTHER';
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
       if (!acc[position]) {
         acc[position] = [];
       }
@@ -68,13 +76,22 @@ export class PlayerListComponent implements OnInit {
     this.positions = Object.keys(this.playersByPosition);
   }
 
+  public navigateToPlayerProfile(playerId: string): void {
+    console.log('test');
+    void this.router.navigate(['/home', playerId]);
+  }
+
   public ngOnInit(): void {
+    this.click$
+      .pipe(throttleTime(500), takeUntil(this.destroy$))
+      .subscribe((playerId) => this.navigateToPlayerProfile(playerId));
+
     this.playersService.getPlayers().subscribe({
       next: (data: PlayerRequest) => {
         this.players = data.players
           .map((player) => ({
             ...player,
-            photoUrl: `/players/${this.configName(player.name)}.png`,
+            photoUrl: `/players/${this.playersService.configName(player.name)}.png`,
           }))
           .filter((player) => player.name !== 'Oskar Tomczyk');
 
@@ -86,5 +103,10 @@ export class PlayerListComponent implements OnInit {
         this.loading = false;
       },
     });
+  }
+
+  public ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

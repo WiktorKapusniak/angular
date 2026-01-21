@@ -3,11 +3,13 @@ import { inject, Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { LoginRequest, RegisterRequest, AuthResponse } from '../models/auth.models';
 import { environment } from '../environments/environment';
+import { Router } from '@angular/router';
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
   private http = inject(HttpClient);
+  private router = inject(Router);
 
   public register(registerData: RegisterRequest): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(environment.url + '/api/auth/register', registerData);
@@ -25,7 +27,7 @@ export class AuthService {
 
   public logout(): void {
     localStorage.removeItem('auth_token');
-    // this.router.navigate(['/login']);
+    void this.router.navigate(['/auth/login']);
   }
 
   public getToken(): string | null {

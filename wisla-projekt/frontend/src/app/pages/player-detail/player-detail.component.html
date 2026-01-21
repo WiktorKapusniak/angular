@@ -1,0 +1,63 @@
+<div class="player-container">
+  <div class="player-info">
+    @if (profile.nameInHomeCountry) {
+      <h2 class="player-name">{{ profile.nameInHomeCountry }}</h2>
+    } @else {
+      <h2 class="player-name">{{ player.name }}</h2>
+    }
+    <p class="player-position"><strong>Position:</strong> {{ player.position }}</p>
+    <p class="place-of-birth">
+      <strong>Place of Birth:</strong> {{ profile.placeOfBirth.country }}, {{ profile.placeOfBirth.city }}
+    </p>
+    <p class="date-of-birth"><strong>Date of Birth:</strong> {{ player.dateOfBirth | date }}</p>
+    @if (profile.citizenship.length > 1) {
+      <div>
+        <strong>Citizenship: </strong>
+        @for (citizenship of profile.citizenship; track $index) {
+          <!-- prettier-ignore -->
+          <span>{{ citizenship }}@if (profile.citizenship.length !== $index + 1) {, }</span>
+        }
+      </div>
+    }
+    <p class="height"><strong>Height:</strong> {{ profile.height }} cm</p>
+    <p class="foot"><strong>Preferred Foot:</strong> {{ profile.foot }}</p>
+    <p class="joinedOn"><strong>Joined On:</strong> {{ profile.club.joined | date }}</p>
+    <p class="contract-expires"><strong>Contract Until:</strong> {{ profile.club.contractExpires | date }}</p>
+    @if (profile.club.contractOption) {
+      <p class="contract-option"><strong>Contract Option:</strong> {{ profile.club.contractOption }}</p>
+    }
+    <p class="signed-from"><strong>Signed From:</strong> {{ player.signedFrom }}</p>
+    @if (profile.marketValue) {
+      <p class="value"><strong>Market Value:</strong> {{ profile.marketValue | currency: 'EUR' }}</p>
+    }
+    @if (profile.agent.name) {
+      <div class="agent">
+        <strong>Agent:</strong> {{ profile.agent.name }} <br />
+        <strong>Contact:</strong>
+        <a [href]="'https://www.transfermarkt.com' + profile.agent.url" target="_blank" rel="noopener noreferrer">
+          https://www.transfermarkt.com{{ profile.agent.url }}
+        </a>
+      </div>
+    }
+    <p class="transfermarkt-url">
+      <strong>Transfermarkt Profile:</strong>
+      <a [href]="profile.url" target="_blank" rel="noopener noreferrer">{{ profile.url }}</a>
+    </p>
+
+    @if (profile.socialMedia.length > 0) {
+      <div class="social-media">
+        <strong>Social Media:</strong>
+        <div class="social-media-links">
+          @for (url of profile.socialMedia; track $index) {
+            <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="getSocialLabel($any(url))">
+              <i [class]="'pi ' + getSocialIcon($any(url))"></i>
+            </a>
+          }
+        </div>
+      </div>
+    }
+  </div>
+  <div class="player-photo">
+    <img [src]="photoUrl" [alt]="player.name" class="player-image" />
+  </div>
+</div>

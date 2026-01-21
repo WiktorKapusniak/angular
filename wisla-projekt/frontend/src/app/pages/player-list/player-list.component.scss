@@ -1,88 +1,88 @@
 .players-wrapper {
-  max-width: 1400px;
   margin: 0 auto;
+  max-width: 1400px;
   padding: 2rem;
 }
+
 #spinner {
-  display: flex;
-  justify-content: center;
   align-items: center;
+  display: flex;
   height: 50vh;
+  justify-content: center;
 }
 
 ::ng-deep .p-progressspinner {
   --p-progressspinner-color-one: var(--p-primary-500);
 }
+
 .position-section {
   margin-bottom: 3rem;
 }
 
 .position-title {
-  font-size: 2rem;
-  font-weight: bold;
-  margin-bottom: 1.5rem;
   color: var(--p-text);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
 }
 
 .players-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
 }
 
 .player-card {
+  cursor: pointer;
   text-align: center;
   transition: transform 0.3s ease;
-  cursor: pointer;
 
-  transition: transform 0.3s ease;
   &:hover {
     transform: scale(1.05);
   }
 }
 
 .player-image-wrapper {
-  position: relative;
   margin-bottom: 1rem;
+  position: relative;
 }
 
 .player-image {
-  width: 90%;
   height: auto;
+  width: 90%;
 }
 
 .player-name {
+  color: var(--p-text);
   font-size: 1.2rem;
   font-weight: 800;
-  color: var(--p-text);
 }
 
 .filters {
-  display: flex;
   align-items: center;
-  gap: 2rem;
-  flex-direction: row;
-  align-items: center;
-  max-width: 800px;
-  margin-bottom: 1rem;
-  margin: 0 auto;
-  margin-top: 1rem;
   border: 1px solid var(--p-surface-200);
   border-radius: 12px;
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  margin: 0 auto;
+  margin-bottom: 1rem;
+  margin-top: 1rem;
+  max-width: 1000px;
   padding: 1rem 1.5rem;
+
   p-inputgroup {
     display: flex;
-
     justify-content: center;
   }
 }
+
 ::ng-deep {
-  // Input styling
   .filters .p-inputtext {
     border: 1px solid var(--p-surface-200);
     border-radius: 8px;
-    padding: 0.6rem 0.9rem;
     font-size: 0.9rem;
+    padding: 0.6rem 0.9rem;
     transition: all 0.2s ease;
 
     &::placeholder {
@@ -95,12 +95,13 @@
 
     &:focus {
       border-color: var(--p-primary-color);
-      box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.12);
+      box-shadow: 0 0 0 0.2rem rgb(74 144 226 / 12%);
       outline: none;
     }
   }
 }
-@media (max-width: 768px) {
+
+@media (width <= 768px) {
   .filters {
     flex-direction: column;
     gap: 0.75rem;

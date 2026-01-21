@@ -29,6 +29,25 @@
         </p-inputgroup-addon>
       </button>
     </p-inputgroup>
+    <p-inputgroup>
+      <p-select
+        [options]="positionSortOptions"
+        [(ngModel)]="positionSortOption"
+        optionLabel="name"
+        placeholder="Select position Option"
+        class="w-full md:w-56"
+      />
+    </p-inputgroup>
+
+    <p-inputgroup>
+      <p-select
+        [options]="ageSortOptions"
+        [(ngModel)]="ageSortOption"
+        optionLabel="name"
+        placeholder="Select age Option"
+        class="w-full md:w-56"
+      />
+    </p-inputgroup>
   </div>
 }
 <div class="players-wrapper">
@@ -38,7 +57,14 @@
 
       <div class="players-grid">
         @for (player of playersByPosition[position]; track player.id) {
-          <div class="player-card">
+          <div
+            class="player-card"
+            role="button"
+            tabindex="0"
+            (click)="onPlayerClick(player.id)"
+            (keydown.enter)="onPlayerClick(player.id)"
+            (keydown.space)="onPlayerClick(player.id)"
+          >
             <div class="player-image-wrapper">
               <img [src]="player.photoUrl" [alt]="player.name" class="player-image" />
             </div>

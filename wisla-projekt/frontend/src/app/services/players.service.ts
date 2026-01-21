@@ -1,16 +1,29 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Player, PlayerRequest } from '../models/player.model';
+import { PlayerProfile, PlayerRequest } from '../models/player.model';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 @Injectable({
   providedIn: 'root',
 })
 export class PlayersService {
-  public HttpClient = inject(HttpClient);
-  public getPlayers(): Observable<PlayerRequest> {
-    return this.HttpClient.get<PlayerRequest>('http://localhost:8000/clubs/2118/players');
+  private HttpClient = inject(HttpClient);
+
+  public configName(player_name: string): string {
+    return player_name
+      .toUpperCase()
+      .trim()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/Ł/g, 'L')
+      .replace(/ł/g, 'l')
+      .replace(/\s+/g, '_');
   }
-  public getPlayerById(id: string): Observable<Player> {
-    return this.HttpClient.get<Player>(`http://localhost:8000/players/${id}`);
+
+  public getPlayers(): Observable<PlayerRequest> {
+    return this.HttpClient.get<PlayerRequest>(`${environment.transfermarktApi}/clubs/2118/players`);
+  }
+  public getPlayerById(id: string): Observable<PlayerProfile> {
+    return this.HttpClient.get<PlayerProfile>(`${environment.transfermarktApi}/players/${id}/profile`);
   }
 }
