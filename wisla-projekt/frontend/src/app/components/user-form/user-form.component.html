@@ -2,8 +2,17 @@
   <p-card class="register-card">
     <ng-template pTemplate="header">
       <div class="card-header">
-        <h2>Rejestracja</h2>
-        <p>Utwórz Konto</p>
+        @if (modeSignal() === 'register') {
+          <h2>Rejestracja</h2>
+        } @else {
+          <h2>Profil</h2>
+        }
+
+        @if (modeSignal() === 'register') {
+          <p>Utwórz konto</p>
+        } @else {
+          <p>Zmień dane</p>
+        }
       </div>
     </ng-template>
 
@@ -197,19 +206,30 @@
           {{ errorMessage }}
         </div>
       }
+      @if (modeSignal() === 'edit') {
+        <p-button
+          type="submit"
+          label="Zapisz zmiany"
+          [loading]="isLoading"
+          [disabled]="UserForm.invalid"
+          styleClass="w-full"
+        />
+      } @else {
+        <p-button
+          type="submit"
+          label="Zarejestruj się"
+          [loading]="isLoading"
+          [disabled]="UserForm.invalid"
+          styleClass="w-full"
+        />
+      }
 
-      <p-button
-        type="submit"
-        label="Zarejestruj się"
-        [loading]="isLoading"
-        [disabled]="UserForm.invalid"
-        styleClass="w-full"
-      />
-
-      <div class="register-link">
-        <span>Masz już konto?</span>
-        <a routerLink="/auth/login">Zaloguj się</a>
-      </div>
+      @if (modeSignal() === 'register') {
+        <div class="register-link">
+          <span>Masz już konto?</span>
+          <a routerLink="/auth/login">Zaloguj się</a>
+        </div>
+      }
     </form>
   </p-card>
 </div>

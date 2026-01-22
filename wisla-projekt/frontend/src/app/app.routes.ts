@@ -5,9 +5,9 @@ import { HomeComponent } from './pages/home/home.component';
 import { EmptyLayoutComponent } from './components/empty-layout/empty-layout.component';
 // import { ProfileComponent } from './pages/profile/profile.component';
 import { LoginComponent } from './pages/login/login.component';
-import { RegisterComponent } from './pages/register/register.component';
 import { playerDataResolver } from './resolvers/player-data.resolver';
 import { PlayerDetailComponent } from './pages/player-detail/player-detail.component';
+import { UserFormComponent } from './components/user-form/user-form.component';
 export const routes: Routes = [
   {
     path: '',
@@ -25,7 +25,7 @@ export const routes: Routes = [
         component: PlayerDetailComponent,
         resolve: { playerData: playerDataResolver },
       },
-      { path: 'profile', component: RegisterComponent },
+      { path: 'profile', component: UserFormComponent, data: { mode: 'edit' } },
     ],
   },
   {
@@ -33,7 +33,7 @@ export const routes: Routes = [
     component: EmptyLayoutComponent,
     children: [
       { path: 'login', component: LoginComponent },
-      { path: 'register', component: RegisterComponent },
+      { path: 'register', component: UserFormComponent, data: { mode: 'register' } },
     ],
   },
   {

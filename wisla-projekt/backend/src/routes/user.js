@@ -19,8 +19,6 @@ router.get("/:id", async (req, res) => {
       email: user.email,
       pesel: user.pesel,
       address: user.address,
-      role: user.role,
-      createdAt: user.createdAt,
     });
   } catch (err) {
     console.error("Get /:id error:", err);

@@ -27,10 +27,10 @@ export class LoginComponent {
   private router = inject(Router);
 
   public readonly loginForm = new FormGroup({
-    /* eslint-disable @typescript-eslint/unbound-method */
+     
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
-    /* eslint-enable @typescript-eslint/unbound-method */
+     
   });
 
   public isLoading = false;

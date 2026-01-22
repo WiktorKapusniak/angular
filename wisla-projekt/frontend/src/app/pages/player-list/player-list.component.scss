@@ -59,31 +59,29 @@
 }
 
 .filters-panel {
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-
   background: var(--surface-card);
   border-radius: var(--border-radius);
   box-shadow: var(--card-shadow);
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
 }
 
 /* LEWA STRONA – filtry */
 .filters-left {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  align-items: center;
 }
 
 /* PRAWA STRONA – sortowanie */
 .filters-right {
+  align-items: center;
   display: flex;
   gap: 1rem;
-  align-items: center;
 }
 
 /* INPUTY / SELECTY */
@@ -93,13 +91,12 @@
 
 /* CHECKBOX */
 .checkbox-row {
-  display: flex;
   align-items: center;
-  gap: 0.5rem;
-
-  padding: 0 0.25rem;
   color: var(--text-color);
+  display: flex;
   font-size: 0.95rem;
+  gap: 0.5rem;
+  padding: 0 0.25rem;
 }
 
 /* CLEAR BUTTON */
@@ -108,7 +105,7 @@
 }
 
 /* RESPONSYWNOŚĆ */
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .filters-panel {
     flex-direction: column;
   }

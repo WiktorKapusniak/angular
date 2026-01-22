@@ -45,17 +45,11 @@ module.exports = defineConfig([
           suffixes: ['Component', 'Page'],
         },
       ],
-      '@angular-eslint/component-selector': [
-        'error',
-        { type: 'element', prefix: 'app', style: 'kebab-case' },
-      ],
+      '@angular-eslint/component-selector': ['error', { type: 'element', prefix: 'app', style: 'kebab-case' }],
       '@angular-eslint/contextual-decorator': 'error',
       '@angular-eslint/contextual-lifecycle': 'error',
       '@angular-eslint/directive-class-suffix': ['error', { suffixes: ['Directive'] }],
-      '@angular-eslint/directive-selector': [
-        'error',
-        { type: 'attribute', prefix: 'app', style: 'camelCase' },
-      ],
+      '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: 'app', style: 'camelCase' }],
       '@angular-eslint/component-max-inline-declarations': ['error', { template: 0 }],
       '@angular-eslint/no-attribute-decorator': 'off',
       '@angular-eslint/no-conflicting-lifecycle': 'error',
@@ -84,20 +78,11 @@ module.exports = defineConfig([
         { allowExpressions: true, allowHigherOrderFunctions: true },
       ],
       '@typescript-eslint/explicit-member-accessibility': 'error',
-      '@typescript-eslint/explicit-module-boundary-types': [
-        'error',
-        { allowArgumentsExplicitlyTypedAsAny: true },
-      ],
+      '@typescript-eslint/explicit-module-boundary-types': ['error', { allowArgumentsExplicitlyTypedAsAny: true }],
       '@typescript-eslint/member-ordering': [
         'error',
         {
-          default: [
-            'static-field',
-            'instance-field',
-            'constructor',
-            'static-method',
-            'instance-method',
-          ],
+          default: ['static-field', 'instance-field', 'constructor', 'static-method', 'instance-method'],
         },
       ],
       '@typescript-eslint/naming-convention': [

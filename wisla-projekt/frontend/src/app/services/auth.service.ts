@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { LoginRequest, RegisterRequest, AuthResponse } from '../models/auth.models';
@@ -26,22 +26,57 @@ export class AuthService {
 
     return this.http.post<{ message: string }>(environment.url + '/api/auth/register', register);
   }
+  public updateProfile(userId: string, profileData: RegisterRequest): Observable<{ message: string }> {
+    const update = {
+      email: profileData.email,
+      password: profileData.password,
+      pesel: profileData.pesel,
+      address: {
+        street: profileData.address.street,
+        city: profileData.address.city,
+        zipCode: profileData.address.zipCode,
+        flatNumber: profileData.address.flatNumber,
+      },
+    };
+    const token = this.getToken();
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+
+    return this.http.put<{ message: string }>(environment.url + `/api/users/${userId}`, update, { headers });
+  }
+  public getUser(userId: string): Observable<RegisterRequest> {
+    const token = this.getToken();
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+
+    return this.http.get<RegisterRequest>(environment.url + `/api/users/${userId}`, { headers });
+  }
 
   private saveToken(token: string): void {
     localStorage.setItem('auth_token', token);
   }
+  private saveUserId(userId: string): void {
+    localStorage.setItem('user_id', userId);
+  }
 
   public login(loginData: LoginRequest): Observable<AuthResponse> {
-    return this.http
-      .post<AuthResponse>(environment.url + '/api/auth/login', loginData)
-      .pipe(tap((response) => this.saveToken(response.token)));
+    return this.http.post<AuthResponse>(environment.url + '/api/auth/login', loginData).pipe(
+      tap((response) => {
+        this.saveToken(response.token);
+        this.saveUserId(response.userId);
+      }),
+    );
   }
 
   public logout(): void {
     localStorage.removeItem('auth_token');
     void this.router.navigate(['/auth/login']);
   }
-
+  public getUserId(): string | null {
+    return localStorage.getItem('user_id');
+  }
   public getToken(): string | null {
     return localStorage.getItem('auth_token');
   }
