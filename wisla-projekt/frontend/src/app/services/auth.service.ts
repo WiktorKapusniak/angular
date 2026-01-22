@@ -12,7 +12,19 @@ export class AuthService {
   private router = inject(Router);
 
   public register(registerData: RegisterRequest): Observable<{ message: string }> {
-    return this.http.post<{ message: string }>(environment.url + '/api/auth/register', registerData);
+    const register = {
+      email: registerData.email,
+      password: registerData.password,
+      pesel: registerData.pesel,
+      address: {
+        street: registerData.address.street,
+        city: registerData.address.city,
+        zipCode: registerData.address.zipCode,
+        flatNumber: registerData.address.flatNumber,
+      },
+    };
+
+    return this.http.post<{ message: string }>(environment.url + '/api/auth/register', register);
   }
 
   private saveToken(token: string): void {

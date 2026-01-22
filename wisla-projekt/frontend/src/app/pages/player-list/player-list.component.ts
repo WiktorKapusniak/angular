@@ -1,5 +1,5 @@
 import { PlayersService } from './../../services/players.service';
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Player, PlayerRequest } from '../../models/player.model';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -28,42 +28,48 @@ type PlayersByPosition = Partial<Record<string, Player[]>>;
   styleUrl: './player-list.component.scss',
 })
 export class PlayerListComponent implements OnInit, OnDestroy {
+  private playersService = inject(PlayersService);
+  private router = inject(Router);
+
   private click$ = new Subject<string>();
   private destroy$ = new Subject<void>();
 
-  public filterUsername: string = '';
-  public filterPosition: string = 'ALL';
-  public filterPolish: boolean = false;
+  protected loading = signal(true);
 
-  protected players: Player[] = [];
-  protected playersByPosition: PlayersByPosition = {};
-  protected positions: string[] = [];
-  public loading = true;
+  protected players = signal<Player[]>([]);
+  protected allPositions = computed(() => Array.from(new Set(this.players().map((p) => p.position))));
 
-  protected positionSortOption: string = '';
+  protected positions = computed<string[]>(() => {
+    const grouped = this.playersSortedFiltered();
+
+    let positions = Object.keys(grouped);
+
+    if (this.filterPosition()) {
+      positions = positions.filter((pos) => pos === this.filterPosition());
+    }
+
+    return this.positionSortOption() === 'position-desc' ? [...positions].reverse() : positions;
+  });
+
+  protected filterName = signal<string>('');
+  protected filterPosition = signal<string>('');
+  protected filterPolish = signal<boolean>(false);
+
+  protected positionSortOption = signal<string>('position-asc');
+  protected ageSortOption = signal<string>('');
+
   protected positionSortOptions = [
     { name: 'Position Ascending', value: 'position-asc' },
     { name: 'Position Descending', value: 'position-desc' },
   ];
-
-  protected ageSortOption: string = '';
   protected ageSortOptions = [
     { name: 'Age Ascending', value: 'age-asc' },
     { name: 'Age Descending', value: 'age-desc' },
   ];
 
-  private playersService = inject(PlayersService);
-  private router = inject(Router);
-
-  public onPlayerClick(playerId: string): void {
-    this.click$.next(playerId);
-  }
-
-  public clearFilters(): void {
-    this.filterUsername = '';
-  }
-  private groupPlayersByPosition(players: Player[]): void {
-    this.playersByPosition = players.reduce((acc: PlayersByPosition, player) => {
+  // eslint-disable-next-line complexity
+  protected playersSortedFiltered = computed((): PlayersByPosition => {
+    const groupedPlayers: PlayersByPosition = this.players().reduce((acc: PlayersByPosition, player) => {
       const position = player.position || 'OTHER';
       if (!acc[position]) {
         acc[position] = [];
@@ -73,7 +79,44 @@ export class PlayerListComponent implements OnInit, OnDestroy {
       return acc;
     }, {} as PlayersByPosition);
 
-    this.positions = Object.keys(this.playersByPosition);
+    // apply filters
+
+    if (this.filterPolish()) {
+      for (const pos in groupedPlayers) {
+        groupedPlayers[pos] = groupedPlayers[pos]?.filter((player) => player.nationality[0] === 'Poland');
+      }
+    }
+    if (this.filterName()) {
+      for (const pos in groupedPlayers) {
+        groupedPlayers[pos] = groupedPlayers[pos]?.filter((player) =>
+          player.name.toLowerCase().includes(this.filterName().toLowerCase()),
+        );
+      }
+    }
+
+    // apply age sorting
+    for (const pos in groupedPlayers) {
+      const players = groupedPlayers[pos];
+
+      if (!players) continue;
+
+      if (this.ageSortOption() === 'age-asc') {
+        groupedPlayers[pos] = [...players].sort((a, b) => a.age - b.age);
+      } else if (this.ageSortOption() === 'age-desc') {
+        groupedPlayers[pos] = [...players].sort((a, b) => b.age - a.age);
+      }
+    }
+
+    return groupedPlayers;
+  });
+
+  public onPlayerClick(playerId: string): void {
+    this.click$.next(playerId);
+  }
+  public clearFilters(): void {
+    this.filterName.set('');
+    this.filterPosition.set('');
+    this.filterPolish.set(false);
   }
 
   public navigateToPlayerProfile(playerId: string): void {
@@ -88,19 +131,21 @@ export class PlayerListComponent implements OnInit, OnDestroy {
 
     this.playersService.getPlayers().subscribe({
       next: (data: PlayerRequest) => {
-        this.players = data.players
+        const players: Player[] = data.players
           .map((player) => ({
             ...player,
             photoUrl: `/players/${this.playersService.configName(player.name)}.png`,
           }))
           .filter((player) => player.name !== 'Oskar Tomczyk');
 
-        this.groupPlayersByPosition(this.players);
-        this.loading = false;
+        this.loading.set(false);
+        this.players.set(players);
+        console.log(this.players());
+        console.log(this.positions());
       },
       error: (err) => {
         console.error('Error loading players:', err);
-        this.loading = false;
+        this.loading.set(false);
       },
     });
   }

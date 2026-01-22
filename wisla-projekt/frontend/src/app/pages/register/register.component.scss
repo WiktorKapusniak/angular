@@ -1,7 +1,9 @@
 .register-container {
   align-items: center;
   animation: slow-zoom 20s infinite alternate;
-  background: linear-gradient(rgb(30 58 138 / 75%), rgb(37 99 235 / 75%)), url('/stadion.jpeg') center/cover no-repeat;
+  background:
+    linear-gradient(rgb(30 58 138 / 75%), rgb(37 99 235 / 75%)),
+    url('/stadion.jpeg') center/cover no-repeat;
   background-size: 120%;
   display: flex;
   justify-content: center;
@@ -23,7 +25,7 @@
   border: 1px solid rgb(255 255 255 / 30%);
   border-radius: 24px;
   box-shadow: 0 20px 32px rgb(0 0 0 / 10%);
-  max-width: 440px;
+  max-width: 580px;
   overflow: hidden;
   position: relative;
   width: 100%;
@@ -66,7 +68,7 @@
 .register-form {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.65rem;
   padding: 0 0.5rem 0.5rem;
 
   .form-field {
@@ -212,5 +214,14 @@
         font-size: 1.5rem;
       }
     }
+  }
+}
+.address-group {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr;
+
+  @media (width <= 400px) {
+    grid-template-columns: 1fr;
   }
 }

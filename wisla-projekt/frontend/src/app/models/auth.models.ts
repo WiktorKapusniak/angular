@@ -7,6 +7,12 @@ export interface RegisterRequest {
   readonly email: string;
   readonly password: string;
   readonly pesel: string;
+  readonly address: {
+    readonly street: string;
+    readonly city: string;
+    readonly zipCode: string;
+    readonly flatNumber: string;
+  };
 }
 
 export interface AuthResponse {

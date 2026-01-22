@@ -18,6 +18,7 @@ router.get("/:id", async (req, res) => {
       id: user._id,
       email: user.email,
       pesel: user.pesel,
+      address: user.address,
       role: user.role,
       createdAt: user.createdAt,
     });
@@ -41,6 +42,14 @@ router.put("/:id", async (req, res) => {
     if (body.email) user.email = body.email;
     if (body.password) user.password = await hashPassword(body.password);
     if (body.pesel) user.pesel = body.pesel;
+    if (body.address) {
+      user.address = {
+        street: body.address.street,
+        city: body.address.city,
+        zipCode: body.address.zipCode,
+        flatNumber: body.address.flatNumber,
+      };
+    }
     await user.save();
     res.json({ message: "User updated successfully" });
   } catch (err) {

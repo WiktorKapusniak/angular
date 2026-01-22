@@ -6,26 +6,28 @@
         <p>Utwórz Konto</p>
       </div>
     </ng-template>
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+
+    <form [formGroup]="UserForm" (ngSubmit)="onSubmit()" class="register-form">
       <div class="form-field">
         <p-floatlabel>
           <input
             pInputText
             id="email"
             formControlName="email"
-            [class.ng-invalid]="email.invalid && email.touched"
+            [class.ng-invalid]="UserForm.controls.email.invalid && UserForm.controls.email.touched"
             autocomplete="email"
           />
           <label for="email">Email</label>
         </p-floatlabel>
-        @if (email.invalid && email.touched) {
-        <small class="error-message">
-          @if (email.errors?.['required']) {
-          <span>Email jest wymagany</span>
-          } @if (email.errors?.['email']) {
-          <span>Nieprawidłowy format email</span>
-          }
-        </small>
+        @if (UserForm.controls.email.invalid && UserForm.controls.email.touched) {
+          <small class="error-message">
+            @if (UserForm.controls.email.errors?.['required']) {
+              <span>Email jest wymagany</span>
+            }
+            @if (UserForm.controls.email.errors?.['email']) {
+              <span>Nieprawidłowy format email</span>
+            }
+          </small>
         }
       </div>
 
@@ -35,20 +37,117 @@
             pInputText
             id="pesel"
             formControlName="pesel"
-            [class.ng-invalid]="pesel.invalid && pesel.touched"
+            [class.ng-invalid]="UserForm.controls.pesel.invalid && UserForm.controls.pesel.touched"
             autocomplete="off"
           />
           <label for="pesel">Pesel</label>
         </p-floatlabel>
-        @if (pesel.invalid && pesel.touched) {
-        <small class="error-message">
-          @if (pesel.errors?.['required']) {
-          <span>Pesel jest wymagany</span>
-          } @if (pesel.errors?.['pesel']) {
-          <span>Nieprawidłowy format peselu</span>
-          }
-        </small>
+        @if (UserForm.controls.pesel.invalid && UserForm.controls.pesel.touched) {
+          <small class="error-message">
+            @if (UserForm.controls.pesel.errors?.['required']) {
+              <span>Pesel jest wymagany</span>
+            }
+            @if (UserForm.controls.pesel.errors?.['pesel']) {
+              <span>Nieprawidłowy format peselu</span>
+            }
+          </small>
         }
+      </div>
+
+      <div formGroupName="address" class="address-group">
+        <div class="form-field">
+          <p-floatlabel>
+            <input
+              pInputText
+              id="city"
+              formControlName="city"
+              [class.ng-invalid]="
+                UserForm.controls.address.controls.city.invalid && UserForm.controls.address.controls.city.touched
+              "
+              autocomplete="off"
+            />
+            <label for="city">Miasto</label>
+          </p-floatlabel>
+          @if (UserForm.controls.address.controls.city.invalid && UserForm.controls.address.controls.city.touched) {
+            <small class="error-message">
+              @if (UserForm.controls.address.controls.city.errors?.['required']) {
+                <span>Miasto jest wymagane</span>
+              }
+            </small>
+          }
+        </div>
+
+        <div class="form-field">
+          <p-floatlabel>
+            <input
+              pInputText
+              id="zipCode"
+              formControlName="zipCode"
+              [class.ng-invalid]="
+                UserForm.controls.address.controls.zipCode.invalid && UserForm.controls.address.controls.zipCode.touched
+              "
+              autocomplete="off"
+            />
+            <label for="zipCode">Kod pocztowy</label>
+          </p-floatlabel>
+          @if (
+            UserForm.controls.address.controls.zipCode.invalid && UserForm.controls.address.controls.zipCode.touched
+          ) {
+            <small class="error-message">
+              @if (UserForm.controls.address.controls.zipCode.errors?.['required']) {
+                <span>Kod pocztowy jest wymagany</span>
+              }
+            </small>
+          }
+        </div>
+
+        <div class="form-field">
+          <p-floatlabel>
+            <input
+              pInputText
+              id="street"
+              formControlName="street"
+              [class.ng-invalid]="
+                UserForm.controls.address.controls.street.invalid && UserForm.controls.address.controls.street.touched
+              "
+              autocomplete="off"
+            />
+            <label for="street">Ulica</label>
+          </p-floatlabel>
+          @if (UserForm.controls.address.controls.street.invalid && UserForm.controls.address.controls.street.touched) {
+            <small class="error-message">
+              @if (UserForm.controls.address.controls.street.errors?.['required']) {
+                <span>Ulica jest wymagana</span>
+              }
+            </small>
+          }
+        </div>
+
+        <div class="form-field">
+          <p-floatlabel>
+            <input
+              pInputText
+              id="flatNumber"
+              formControlName="flatNumber"
+              [class.ng-invalid]="
+                UserForm.controls.address.controls.flatNumber.invalid &&
+                UserForm.controls.address.controls.flatNumber.touched
+              "
+              autocomplete="off"
+            />
+            <label for="flatNumber">Numer mieszkania</label>
+          </p-floatlabel>
+          @if (
+            UserForm.controls.address.controls.flatNumber.invalid &&
+            UserForm.controls.address.controls.flatNumber.touched
+          ) {
+            <small class="error-message">
+              @if (UserForm.controls.address.controls.flatNumber.errors?.['required']) {
+                <span>Numer mieszkania jest wymagany</span>
+              }
+            </small>
+          }
+        </div>
       </div>
 
       <div class="form-field">
@@ -57,18 +156,19 @@
             id="password"
             formControlName="password"
             [toggleMask]="true"
-            [class.ng-invalid]="password.invalid && password.touched"
+            [class.ng-invalid]="UserForm.controls.password.invalid && UserForm.controls.password.touched"
           />
           <label for="password">Hasło</label>
         </p-floatlabel>
-        @if (password.invalid && password.touched) {
-        <small class="error-message">
-          @if (password.errors?.['required']) {
-          <span>Hasło jest wymagane</span>
-          } @if (password.errors?.['minlength']) {
-          <span>Hasło musi mieć min. 6 znaków</span>
-          }
-        </small>
+        @if (UserForm.controls.password.invalid && UserForm.controls.password.touched) {
+          <small class="error-message">
+            @if (UserForm.controls.password.errors?.['required']) {
+              <span>Hasło jest wymagane</span>
+            }
+            @if (UserForm.controls.password.errors?.['minlength']) {
+              <span>Hasło musi mieć min. 6 znaków</span>
+            }
+          </small>
         }
       </div>
 
@@ -79,30 +179,30 @@
             formControlName="confirmPassword"
             [feedback]="false"
             [toggleMask]="true"
-            [class.ng-invalid]="confirmPassword.invalid && confirmPassword.touched"
+            [class.ng-invalid]="UserForm.controls.confirmPassword.invalid && UserForm.controls.confirmPassword.touched"
           />
           <label for="password">Powtórz hasło</label>
         </p-floatlabel>
-        @if (password.invalid && password.touched) {
-        <small class="error-message">
-          @if (password.errors?.['required']) {
-          <span>Hasło jest wymagane</span>
-          }
-        </small>
+        @if (UserForm.controls.confirmPassword.invalid && UserForm.controls.confirmPassword.touched) {
+          <small class="error-message">
+            @if (UserForm.controls.confirmPassword.errors?.['required']) {
+              <span>Hasło jest wymagane</span>
+            }
+          </small>
         }
       </div>
 
       @if (errorMessage) {
-      <div class="error-banner">
-        {{ errorMessage }}
-      </div>
+        <div class="error-banner">
+          {{ errorMessage }}
+        </div>
       }
 
       <p-button
         type="submit"
         label="Zarejestruj się"
         [loading]="isLoading"
-        [disabled]="registerForm.invalid"
+        [disabled]="UserForm.invalid"
         styleClass="w-full"
       />
 

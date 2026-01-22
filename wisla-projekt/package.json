@@ -1,5 +1,8 @@
 {
   "dependencies": {
-    "primeicons": "^7.0.0"
+    "@angular/animations": "^21.1.1",
+    "@primeuix/themes": "^2.0.3",
+    "primeicons": "^7.0.0",
+    "primeng": "^21.0.4"
   }
 }

@@ -8,7 +8,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { AuthService } from '../../services/auth.service';
 import { RegisterRequest } from '../../models/auth.models';
-
+import { UserForm, AddressForm } from '../../models/user-form.model';
 @Component({
   selector: 'app-register',
   imports: [
@@ -26,12 +26,20 @@ import { RegisterRequest } from '../../models/auth.models';
 export class RegisterComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
-  public readonly registerForm = new FormGroup({
+
+  protected UserForm = new FormGroup<UserForm>({
     /* eslint-disable @typescript-eslint/unbound-method */
-    email: new FormControl('', [Validators.required, Validators.email]),
-    pesel: new FormControl('', [Validators.required, Validators.pattern(/^\d{11}$/)]),
-    password: new FormControl('', [Validators.required, Validators.minLength(6)]),
-    confirmPassword: new FormControl('', [Validators.required]),
+
+    email: new FormControl<string | null>('', [Validators.required, Validators.email]),
+    pesel: new FormControl<string | null>('', [Validators.required, Validators.pattern(/^\d{11}$/)]),
+    address: new FormGroup<AddressForm>({
+      street: new FormControl<string | null>('', [Validators.required]),
+      city: new FormControl<string | null>('', [Validators.required]),
+      zipCode: new FormControl<string | null>('', [Validators.required, Validators.pattern(/^\d{2}-\d{3}$/)]),
+      flatNumber: new FormControl<string | null>('', [Validators.required]),
+    }),
+    password: new FormControl<string | null>('', [Validators.required, Validators.minLength(6)]),
+    confirmPassword: new FormControl<string | null>('', [Validators.required]),
     /* eslint-enable @typescript-eslint/unbound-method */
   });
 
@@ -42,22 +50,23 @@ export class RegisterComponent {
     this.isLoading = true;
     this.errorMessage = '';
 
-    if (this.registerForm.invalid) {
-      this.registerForm.markAllAsTouched();
+    if (this.UserForm.invalid) {
+      this.UserForm.markAllAsTouched();
 
       return;
     }
 
-    if (this.password.value !== this.confirmPassword.value) {
+    if (this.UserForm.controls.password.value !== this.UserForm.controls.confirmPassword.value) {
       this.errorMessage = 'Powtórzone hasło nie jest zgodne.';
 
       return;
     }
+    console.log(this.UserForm.value);
 
-    this.authService.register(this.registerForm.value as RegisterRequest).subscribe({
+    this.authService.register(this.UserForm.value as RegisterRequest).subscribe({
       next: (_response) => {
         this.isLoading = false;
-        void this.router.navigate(['/login']);
+        void this.router.navigate(['/auth/login']);
       },
       error: (err: { error?: { message?: string } }) => {
         this.isLoading = false;
@@ -65,19 +74,5 @@ export class RegisterComponent {
         console.error('Błąd rejestracji:', err);
       },
     });
-  }
-  public get email(): FormControl {
-    return this.registerForm.get('email') as FormControl;
-  }
-
-  public get pesel(): FormControl {
-    return this.registerForm.get('pesel') as FormControl;
-  }
-  public get password(): FormControl {
-    return this.registerForm.get('password') as FormControl;
-  }
-
-  public get confirmPassword(): FormControl {
-    return this.registerForm.get('confirmPassword') as FormControl;
   }
 }

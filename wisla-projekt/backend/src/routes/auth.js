@@ -34,18 +34,30 @@ router.post("/login", async (req, res) => {
 
 router.post("/register", async (req, res) => {
   try {
-    const { email, password, pesel } = req.body;
-    if (!email || !password || !pesel) {
-      return res.status(400).json({ message: "Email, password and pesel are required" });
+    // Ignore confirmPassword if present
+    const { email, password, pesel, address } = req.body;
+    if (!email || !password || !pesel || !address) {
+      return res.status(400).json({ message: "Email, password, pesel and address are required" });
+    }
+    const { street, city, zipCode, flatNumber } = address;
+    if (!street || !city || !zipCode || !flatNumber) {
+      return res.status(400).json({ message: "All address fields are required" });
     }
     const existingUser = await User.findOne({ $or: [{ email }, { pesel }] });
     if (existingUser) {
       return res.status(409).json({ message: "Email or pesel already in use" });
     }
+    // Only use required fields for new user
     const newUser = new User({
       email,
       password: await hashPassword(password),
       pesel,
+      address: {
+        street,
+        city,
+        zipCode,
+        flatNumber,
+      },
       createdAt: new Date(),
     });
     await newUser.save();

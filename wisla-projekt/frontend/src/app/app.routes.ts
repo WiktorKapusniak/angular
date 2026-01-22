@@ -25,7 +25,7 @@ export const routes: Routes = [
         component: PlayerDetailComponent,
         resolve: { playerData: playerDataResolver },
       },
-      // { path: 'profile', component: ProfileComponent },
+      { path: 'profile', component: RegisterComponent },
     ],
   },
   {

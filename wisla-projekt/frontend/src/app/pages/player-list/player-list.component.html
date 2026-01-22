@@ -1,77 +1,76 @@
-@if (loading) {
+@if (loading()) {
   <p-progress-spinner ariaLabel="loading" id="spinner" />
 }
-@if (!loading) {
-  <div class="filters">
-    <p-inputgroup>
-      <p-inputgroup-addon>
-        <i class="pi pi-user"></i>
-      </p-inputgroup-addon>
-      <input pInputText [(ngModel)]="filterUsername" placeholder="Name" />
-    </p-inputgroup>
-
-    <p-inputgroup>
-      <p-inputgroup-addon>
-        <i class="pi pi-compass"></i>
-      </p-inputgroup-addon>
-      <p-select [(ngModel)]="filterPosition" [options]="positions" optionLabel="name" placeholder="Position" />
-    </p-inputgroup>
-    <p-inputgroup>
-      <div>
-        <p-checkbox inputId="Polish" name="polish" value="Polish" [(ngModel)]="filterPolish" />
-        <label for="Polish"> Polish </label>
-      </div>
-    </p-inputgroup>
-    <p-inputgroup>
-      <button pButton type="button" label="Clear Filters" (click)="clearFilters()">
+@if (!loading()) {
+  <div class="filters-panel">
+    <div class="filters-left">
+      <p-inputgroup>
         <p-inputgroup-addon>
-          <i class="pi pi-filter-slash"></i>
+          <i class="pi pi-user"></i>
         </p-inputgroup-addon>
+        <input pInputText [(ngModel)]="filterName" placeholder="Name" />
+      </p-inputgroup>
+
+      <p-inputgroup>
+        <p-inputgroup-addon>
+          <i class="pi pi-compass"></i>
+        </p-inputgroup-addon>
+        <p-select [(ngModel)]="filterPosition" [options]="allPositions()" placeholder="Position" />
+      </p-inputgroup>
+
+      <div class="checkbox-row">
+        <p-checkbox inputId="Polish" [(ngModel)]="filterPolish" binary="true" />
+        <label for="Polish">Polish</label>
+      </div>
+
+      <button pButton type="button" class="clear-btn" (click)="clearFilters()">
+        <i class="pi pi-filter-slash"></i> Clear Filters
       </button>
-    </p-inputgroup>
-    <p-inputgroup>
+    </div>
+
+    <div class="filters-right">
       <p-select
         [options]="positionSortOptions"
         [(ngModel)]="positionSortOption"
         optionLabel="name"
-        placeholder="Select position Option"
-        class="w-full md:w-56"
+        optionValue="value"
+        placeholder="Sort by position"
       />
-    </p-inputgroup>
-
-    <p-inputgroup>
       <p-select
         [options]="ageSortOptions"
         [(ngModel)]="ageSortOption"
         optionLabel="name"
-        placeholder="Select age Option"
-        class="w-full md:w-56"
+        optionValue="value"
+        placeholder="Sort by age"
       />
-    </p-inputgroup>
+    </div>
   </div>
 }
-<div class="players-wrapper">
-  @for (position of positions; track position) {
-    <div class="position-section">
-      <h2 class="position-title">{{ position }}</h2>
 
-      <div class="players-grid">
-        @for (player of playersByPosition[position]; track player.id) {
-          <div
-            class="player-card"
-            role="button"
-            tabindex="0"
-            (click)="onPlayerClick(player.id)"
-            (keydown.enter)="onPlayerClick(player.id)"
-            (keydown.space)="onPlayerClick(player.id)"
-          >
-            <div class="player-image-wrapper">
-              <img [src]="player.photoUrl" [alt]="player.name" class="player-image" />
+<div class="players-wrapper">
+  @for (position of positions(); track position) {
+    @if (playersSortedFiltered()[position]!.length > 0) {
+      <div class="position-section">
+        <h2 class="position-title">{{ position }}</h2>
+
+        <div class="players-grid">
+          @for (player of playersSortedFiltered()[position]; track player.id) {
+            <div
+              class="player-card"
+              role="button"
+              tabindex="0"
+              (click)="onPlayerClick(player.id)"
+              (keydown.enter)="onPlayerClick(player.id)"
+              (keydown.space)="onPlayerClick(player.id)"
+            >
+              <div class="player-image-wrapper">
+                <img [src]="player.photoUrl" [alt]="player.name" class="player-image" />
+              </div>
+              <div class="player-name">{{ player.name }}</div>
             </div>
-            <div class="player-name">{{ player.name }}</div>
-          </div>
-        }
+          }
+        </div>
       </div>
-    </div>
+    }
   }
 </div>
