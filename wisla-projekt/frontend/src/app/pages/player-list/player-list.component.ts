@@ -9,7 +9,6 @@ import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { Select } from 'primeng/select';
 import { FormsModule } from '@angular/forms';
 import { CheckboxModule } from 'primeng/checkbox';
-// import { Subject } from 'rxjs';
 
 type PlayersByPosition = Partial<Record<string, Player[]>>;
 
@@ -30,9 +29,6 @@ type PlayersByPosition = Partial<Record<string, Player[]>>;
 export class PlayerListComponent implements OnInit {
   private playersService = inject(PlayersService);
   private router = inject(Router);
-
-  // private click$ = new Subject<string>();
-  // private destroy$ = new Subject<void>();
 
   protected loading = signal(true);
 
@@ -66,10 +62,8 @@ export class PlayerListComponent implements OnInit {
     { name: 'Age Ascending', value: 'age-asc' },
     { name: 'Age Descending', value: 'age-desc' },
   ];
-
-  // eslint-disable-next-line complexity
   protected playersSortedFiltered = computed((): PlayersByPosition => {
-    const groupedPlayers: PlayersByPosition = this.players().reduce((acc: PlayersByPosition, player) => {
+    let groupedPlayers: PlayersByPosition = this.players().reduce((acc: PlayersByPosition, player) => {
       const position = player.position || 'OTHER';
       if (!acc[position]) {
         acc[position] = [];
@@ -79,22 +73,8 @@ export class PlayerListComponent implements OnInit {
       return acc;
     }, {} as PlayersByPosition);
 
-    // apply filters
+    groupedPlayers = this.filter(groupedPlayers);
 
-    if (this.filterPolish()) {
-      for (const pos in groupedPlayers) {
-        groupedPlayers[pos] = groupedPlayers[pos]?.filter((player) => player.nationality[0] === 'Poland');
-      }
-    }
-    if (this.filterName()) {
-      for (const pos in groupedPlayers) {
-        groupedPlayers[pos] = groupedPlayers[pos]?.filter((player) =>
-          player.name.toLowerCase().includes(this.filterName().toLowerCase()),
-        );
-      }
-    }
-
-    // apply age sorting
     for (const pos in groupedPlayers) {
       const players = groupedPlayers[pos];
 
@@ -109,9 +89,24 @@ export class PlayerListComponent implements OnInit {
 
     return groupedPlayers;
   });
+  private filter(groupedPlayers: PlayersByPosition): PlayersByPosition {
+    if (this.filterPolish()) {
+      for (const pos in groupedPlayers) {
+        groupedPlayers[pos] = groupedPlayers[pos]?.filter((player) => player.nationality[0] === 'Poland');
+      }
+    }
+    if (this.filterName()) {
+      for (const pos in groupedPlayers) {
+        groupedPlayers[pos] = groupedPlayers[pos]?.filter((player) =>
+          player.name.toLowerCase().includes(this.filterName().toLowerCase()),
+        );
+      }
+    }
+
+    return groupedPlayers;
+  }
 
   public onPlayerClick(playerId: string): void {
-    // this.click$.next(playerId);
     void this.router.navigate(['/home', playerId]);
   }
   public clearFilters(): void {
@@ -120,16 +115,7 @@ export class PlayerListComponent implements OnInit {
     this.filterPolish.set(false);
   }
 
-  // public navigateToPlayerProfile(playerId: string): void {
-  //   console.log('test');
-  //   void this.router.navigate(['/home', playerId]);
-  // }
-
   public ngOnInit(): void {
-    // this.click$
-    //   // .pipe(throttleTime(500), takeUntil(this.destroy$))
-    //   .subscribe((playerId) => this.navigateToPlayerProfile(playerId));
-
     this.playersService.getPlayers().subscribe({
       next: (data: PlayerRequest) => {
         const players: Player[] = data.players
@@ -150,9 +136,4 @@ export class PlayerListComponent implements OnInit {
       },
     });
   }
-
-  // public ngOnDestroy(): void {
-  //   this.destroy$.next();
-  //   this.destroy$.complete();
-  // }
 }

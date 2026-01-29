@@ -21,9 +21,10 @@ export class NavbarComponent implements OnInit {
       routerLink: '/home',
     },
     {
-      label: 'Mecze',
+      label: 'Bilety',
       icon: 'pi pi-calendar',
-      routerLink: '/matches',
+      url: 'https://bilety.wisla-plock.pl/',
+      target: '_blank',
     },
     {
       label: 'Profil',

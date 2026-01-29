@@ -28,15 +28,15 @@ export class LoginComponent {
   private router = inject(Router);
   private toastr = inject(ToastrService);
 
-  public readonly loginForm = new FormGroup({
+  protected readonly loginForm = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
   });
 
-  public isLoading = false;
-  public errorMessage = '';
+  protected isLoading = false;
+  protected errorMessage = '';
 
-  public onSubmit(): void {
+  protected onSubmit(): void {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
 
@@ -51,7 +51,7 @@ export class LoginComponent {
         this.isLoading = false;
         console.log('Zalogowano pomyślnie');
         void this.router.navigate(['/home']);
-        this.toastr.success('Hello world!', 'Toastr fun!');
+        this.toastr.success('Zalogowano pomyślnie!');
       },
       error: (err: { error?: { message?: string } }) => {
         this.isLoading = false;

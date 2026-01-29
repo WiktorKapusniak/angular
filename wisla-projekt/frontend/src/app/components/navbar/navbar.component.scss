@@ -17,12 +17,15 @@
 
   border: none;
   margin: 12px;
+
   .p-menubar-end {
-    margin-left: 0.5rem !important;
+    margin-right: 1rem;
   }
+
   ul {
     margin-left: auto !important;
   }
+
   .p-menubar-item-content {
     align-items: center;
     display: flex;
@@ -49,9 +52,5 @@
     &:hover {
       transform: scale(1.1);
     }
-  }
-
-  .p-menubar-end {
-    margin-right: 1rem;
   }
 }
