@@ -1,5 +1,5 @@
 import { PlayersService } from './../../services/players.service';
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Player, PlayerRequest } from '../../models/player.model';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -9,7 +9,7 @@ import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { Select } from 'primeng/select';
 import { FormsModule } from '@angular/forms';
 import { CheckboxModule } from 'primeng/checkbox';
-import { Subject, takeUntil, throttleTime } from 'rxjs';
+// import { Subject } from 'rxjs';
 
 type PlayersByPosition = Partial<Record<string, Player[]>>;
 
@@ -27,12 +27,12 @@ type PlayersByPosition = Partial<Record<string, Player[]>>;
   templateUrl: './player-list.component.html',
   styleUrl: './player-list.component.scss',
 })
-export class PlayerListComponent implements OnInit, OnDestroy {
+export class PlayerListComponent implements OnInit {
   private playersService = inject(PlayersService);
   private router = inject(Router);
 
-  private click$ = new Subject<string>();
-  private destroy$ = new Subject<void>();
+  // private click$ = new Subject<string>();
+  // private destroy$ = new Subject<void>();
 
   protected loading = signal(true);
 
@@ -111,7 +111,8 @@ export class PlayerListComponent implements OnInit, OnDestroy {
   });
 
   public onPlayerClick(playerId: string): void {
-    this.click$.next(playerId);
+    // this.click$.next(playerId);
+    void this.router.navigate(['/home', playerId]);
   }
   public clearFilters(): void {
     this.filterName.set('');
@@ -119,15 +120,15 @@ export class PlayerListComponent implements OnInit, OnDestroy {
     this.filterPolish.set(false);
   }
 
-  public navigateToPlayerProfile(playerId: string): void {
-    console.log('test');
-    void this.router.navigate(['/home', playerId]);
-  }
+  // public navigateToPlayerProfile(playerId: string): void {
+  //   console.log('test');
+  //   void this.router.navigate(['/home', playerId]);
+  // }
 
   public ngOnInit(): void {
-    this.click$
-      .pipe(throttleTime(500), takeUntil(this.destroy$))
-      .subscribe((playerId) => this.navigateToPlayerProfile(playerId));
+    // this.click$
+    //   // .pipe(throttleTime(500), takeUntil(this.destroy$))
+    //   .subscribe((playerId) => this.navigateToPlayerProfile(playerId));
 
     this.playersService.getPlayers().subscribe({
       next: (data: PlayerRequest) => {
@@ -150,8 +151,8 @@ export class PlayerListComponent implements OnInit, OnDestroy {
     });
   }
 
-  public ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
+  // public ngOnDestroy(): void {
+  //   this.destroy$.next();
+  //   this.destroy$.complete();
+  // }
 }

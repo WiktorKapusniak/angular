@@ -7,6 +7,7 @@ import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { AuthService } from '../../services/auth.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-login',
@@ -25,12 +26,11 @@ import { AuthService } from '../../services/auth.service';
 export class LoginComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private toastr = inject(ToastrService);
 
   public readonly loginForm = new FormGroup({
-     
     email: new FormControl('', [Validators.required, Validators.email]),
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
-     
   });
 
   public isLoading = false;
@@ -51,6 +51,7 @@ export class LoginComponent {
         this.isLoading = false;
         console.log('Zalogowano pomyślnie');
         void this.router.navigate(['/home']);
+        this.toastr.success('Hello world!', 'Toastr fun!');
       },
       error: (err: { error?: { message?: string } }) => {
         this.isLoading = false;

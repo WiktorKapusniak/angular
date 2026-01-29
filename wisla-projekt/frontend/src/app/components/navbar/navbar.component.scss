@@ -17,7 +17,12 @@
 
   border: none;
   margin: 12px;
-
+  .p-menubar-end {
+    margin-left: 0.5rem !important;
+  }
+  ul {
+    margin-left: auto !important;
+  }
   .p-menubar-item-content {
     align-items: center;
     display: flex;

@@ -11,6 +11,7 @@
 
 .player-info {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 0.75rem;
 }
@@ -18,13 +19,6 @@
 .player-name {
   color: var(--p-primary-500);
   font-size: 2rem;
-}
-
-.player-info {
-  flex: 1;
-}
-
-.player-name {
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -64,15 +58,19 @@
   width: 34px;
 }
 
-.social-media-links a:hover {
-  background: #a3a3a3;
-  transform: translateY(-2px);
-}
-
-.transfermarkt-url a,
 .agent a {
   color: #2563eb;
   text-decoration: none;
+}
+
+.transfermarkt-url a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.social-media-links a:hover {
+  background: #a3a3a3;
+  transform: translateY(-2px);
 }
 
 .transfermarkt-url a:hover,

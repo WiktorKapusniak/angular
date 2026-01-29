@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/unbound-method */
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -29,7 +28,7 @@ export class UserFormComponent implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
-  protected modeSignal = signal<'register' | 'edit'>('register');
+  protected modeSignal = signal<string>('register');
 
   protected UserForm = new FormGroup<UserForm>({
     email: new FormControl<string | null>('', [Validators.required, Validators.email]),
@@ -47,7 +46,7 @@ export class UserFormComponent implements OnInit {
   public errorMessage = '';
 
   public ngOnInit(): void {
-    this.modeSignal.set(this.route.snapshot.data['mode']);
+    this.modeSignal.set(this.route.snapshot.data['mode'] as string);
     const mode = this.modeSignal();
     if (mode === 'edit') {
       const response = this.authService.getUser(localStorage.getItem('user_id') || '');
