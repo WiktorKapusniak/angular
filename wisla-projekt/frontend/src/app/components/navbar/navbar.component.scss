@@ -17,9 +17,17 @@
 
   border: none;
   margin: 12px;
-
+  .email {
+    color: white;
+    font-weight: 500;
+    margin-left: 1rem;
+  }
   .p-menubar-end {
     margin-right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
   }
 
   ul {

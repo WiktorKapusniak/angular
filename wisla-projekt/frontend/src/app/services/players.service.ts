@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { PlayerProfile, PlayerRequest } from '../models/player.model';
+import { PlayerProfile, PlayerRequest } from '../interfaces/player.model';
 import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
 @Injectable({

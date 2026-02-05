@@ -1,13 +1,7 @@
 import { Routes } from '@angular/router';
 import { canActivateHomeGuard as authGuard } from './guards/can-activate-home.guard';
 import { LayoutComponent } from './components/layout/layout.component';
-import { HomeComponent } from './pages/home/home.component';
 import { EmptyLayoutComponent } from './components/empty-layout/empty-layout.component';
-// import { ProfileComponent } from './pages/profile/profile.component';
-import { LoginComponent } from './pages/login/login.component';
-import { playerDataResolver } from './resolvers/player-data.resolver';
-import { PlayerDetailComponent } from './pages/player-detail/player-detail.component';
-import { UserFormComponent } from './components/user-form/user-form.component';
 export const routes: Routes = [
   {
     path: '',
@@ -19,21 +13,24 @@ export const routes: Routes = [
     component: LayoutComponent,
     canActivate: [authGuard],
     children: [
-      { path: 'home', component: HomeComponent },
       {
-        path: 'home/:playerId',
-        component: PlayerDetailComponent,
-        resolve: { playerData: playerDataResolver },
+        path: 'home',
+        loadChildren: () => import('./pages/home/home.routes').then((m) => m.HOME_ROUTES),
       },
-      { path: 'profile', component: UserFormComponent, data: { mode: 'edit' } },
+      {
+        path: 'profile',
+        loadChildren: () => import('./pages/profile/profile.routes').then((m) => m.PROFILE_ROUTES),
+      },
     ],
   },
   {
     path: 'auth',
     component: EmptyLayoutComponent,
     children: [
-      { path: 'login', component: LoginComponent },
-      { path: 'register', component: UserFormComponent, data: { mode: 'register' } },
+      {
+        path: '',
+        loadChildren: () => import('./pages/auth/auth.routes').then((m) => m.AUTH_ROUTES),
+      },
     ],
   },
   {

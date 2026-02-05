@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
@@ -33,8 +33,8 @@ export class LoginComponent {
     password: new FormControl('', [Validators.required, Validators.minLength(6)]),
   });
 
-  protected isLoading = false;
-  protected errorMessage = '';
+  protected isLoading = signal<boolean>(false);
+  protected errorMessage = signal<string>('');
 
   protected onSubmit(): void {
     if (this.loginForm.invalid) {
@@ -43,19 +43,19 @@ export class LoginComponent {
       return;
     }
 
-    this.isLoading = true;
-    this.errorMessage = '';
+    this.isLoading.set(true);
+    this.errorMessage.set('');
 
     this.authService.login(this.loginForm.value as { email: string; password: string }).subscribe({
       next: (_response) => {
-        this.isLoading = false;
+        this.isLoading.set(false);
         console.log('Zalogowano pomyślnie');
         void this.router.navigate(['/home']);
         this.toastr.success('Zalogowano pomyślnie!');
       },
       error: (err: { error?: { message?: string } }) => {
-        this.isLoading = false;
-        this.errorMessage = err.error?.message || 'Błąd logowania. Sprawdź dane i spróbuj ponownie.';
+        this.isLoading.set(false);
+        this.errorMessage.set(err.error?.message || 'Błąd logowania. Sprawdź dane i spróbuj ponownie.');
         console.error('Błąd logowania:', err);
       },
     });

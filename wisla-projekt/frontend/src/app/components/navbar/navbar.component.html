@@ -3,6 +3,8 @@
     <img src="herb.png" alt="Herb" class="navbar-logo" routerLink="/home" />
   </ng-template>
   <ng-template pTemplate="end">
+    <a class="email">{{ navbarLogin() }}</a>
+
     <div class="dark-mode-toggle">
       <p-toggleswitch [(ngModel)]="isDarkMode" (onChange)="toggleDarkMode()">
         <ng-template #handle let-checked="checked">

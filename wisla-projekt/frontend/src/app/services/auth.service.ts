@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
-import { LoginRequest, RegisterRequest, AuthResponse } from '../models/auth.models';
+import { LoginRequest, RegisterRequest, AuthResponse } from '../interfaces/auth.models';
 import { environment } from '../environments/environment';
 import { Router } from '@angular/router';
 @Injectable({
@@ -10,6 +10,18 @@ import { Router } from '@angular/router';
 export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
+
+  public navbarLogin = signal<string | null>(null);
+
+  private constructor() {
+    const userId = this.getUserId();
+    if (userId) {
+      this.getUser(userId).subscribe({
+        next: (user) => this.navbarLogin.set(user.email),
+        error: () => this.navbarLogin.set(null),
+      });
+    }
+  }
 
   public register(registerData: RegisterRequest): Observable<{ message: string }> {
     const register = {
@@ -42,6 +54,7 @@ export class AuthService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`,
     });
+    this.navbarLogin.set(profileData.email);
 
     return this.http.put<{ message: string }>(environment.url + `/api/users/${userId}`, update, { headers });
   }
@@ -66,12 +79,15 @@ export class AuthService {
       tap((response) => {
         this.saveToken(response.token);
         this.saveUserId(response.userId);
+        this.navbarLogin.set(loginData.email);
       }),
     );
   }
 
   public logout(): void {
     localStorage.removeItem('auth_token');
+    localStorage.removeItem('user_id');
+    this.navbarLogin.set(null);
     void this.router.navigate(['/auth/login']);
   }
   public getUserId(): string | null {

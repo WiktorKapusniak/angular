@@ -1,6 +1,6 @@
 import { PlayersService } from './../../services/players.service';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { Player, PlayerRequest } from '../../models/player.model';
+import { Player, PlayerRequest } from '../../interfaces/player.model';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';

@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Player, PlayerProfile } from '../../models/player.model';
+import { Player, PlayerProfile } from '../../interfaces/player.model';
 import { ActivatedRoute } from '@angular/router';
 import { PlayersService } from '../../services/players.service';
 import { CurrencyPipe, DatePipe } from '@angular/common';

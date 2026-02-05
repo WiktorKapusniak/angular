@@ -62,7 +62,7 @@ export interface AdditionalPlayerData {
 }
 
 export interface PlayerRequest {
-  updatedAt: string;
-  id: string;
-  players: Player[];
+  readonly updatedAt: string;
+  readonly id: string;
+  readonly players: Player[];
 }

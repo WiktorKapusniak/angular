@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { MenubarModule } from 'primeng/menubar';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +21,12 @@ export class NavbarComponent implements OnInit {
       routerLink: '/home',
     },
     {
+      label: 'Sklep',
+      icon: 'pi pi-shopping-cart',
+      url: 'https://sklep.wisla-plock.pl/',
+      target: '_blank',
+    },
+    {
       label: 'Bilety',
       icon: 'pi pi-calendar',
       url: 'https://bilety.wisla-plock.pl/',
@@ -37,22 +43,22 @@ export class NavbarComponent implements OnInit {
       command: () => this.logout(),
     },
   ];
-  public isDarkMode: boolean = false;
-
+  protected isDarkMode = signal<boolean>(false);
+  protected navbarLogin = this.authService.navbarLogin;
   public ngOnInit(): void {
     const darkMode = localStorage.getItem('darkMode') === 'true';
-    this.isDarkMode = darkMode;
+    this.isDarkMode.set(darkMode);
 
     if (darkMode) {
       document.documentElement.classList.add('dark-mode');
     }
   }
 
-  public toggleDarkMode(): void {
+  protected toggleDarkMode(): void {
     document.documentElement.classList.toggle('dark-mode');
     localStorage.setItem('darkMode', this.isDarkMode.toString());
   }
-  public logout(): void {
+  protected logout(): void {
     this.authService.logout();
   }
 }

@@ -1,11 +1,13 @@
 .register-container {
   align-items: center;
   animation: slow-zoom 20s infinite alternate;
+
   @if modeSignal() == 'register' {
     background:
       linear-gradient(rgb(30 58 138 / 75%), rgb(37 99 235 / 75%)),
       url('/stadion.jpeg') center/cover no-repeat;
   }
+
   background-size: 120%;
   display: flex;
   justify-content: center;

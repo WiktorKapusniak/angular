@@ -7,8 +7,8 @@ import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { AuthService } from '../../services/auth.service';
-import { RegisterRequest } from '../../models/auth.models';
-import { UserForm, AddressForm } from '../../models/user-form.model';
+import { RegisterRequest } from '../../interfaces/auth.models';
+import { UserForm, AddressForm } from '../../interfaces/user-form.model';
 @Component({
   selector: 'app-user-form',
   imports: [

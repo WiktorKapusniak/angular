@@ -20,13 +20,14 @@
           <label for="email">Email</label>
         </p-floatlabel>
         @if (email.invalid && email.touched) {
-        <small class="error-message">
-          @if (email.errors?.['required']) {
-          <span>Email jest wymagany</span>
-          } @if (email.errors?.['email']) {
-          <span>Nieprawidłowy format email</span>
-          }
-        </small>
+          <small class="error-message">
+            @if (email.errors?.['required']) {
+              <span>Email jest wymagany</span>
+            }
+            @if (email.errors?.['email']) {
+              <span>Nieprawidłowy format email</span>
+            }
+          </small>
         }
       </div>
 
@@ -43,26 +44,27 @@
           <label for="password">Hasło</label>
         </p-floatlabel>
         @if (password.invalid && password.touched) {
-        <small class="error-message">
-          @if (password.errors?.['required']) {
-          <span>Hasło jest wymagane</span>
-          } @if (password.errors?.['minlength']) {
-          <span>Hasło musi mieć min. 6 znaków</span>
-          }
-        </small>
+          <small class="error-message">
+            @if (password.errors?.['required']) {
+              <span>Hasło jest wymagane</span>
+            }
+            @if (password.errors?.['minlength']) {
+              <span>Hasło musi mieć min. 6 znaków</span>
+            }
+          </small>
         }
       </div>
 
-      @if (errorMessage) {
-      <div class="error-banner">
-        {{ errorMessage }}
-      </div>
+      @if (errorMessage()) {
+        <div class="error-banner">
+          {{ errorMessage() }}
+        </div>
       }
 
       <p-button
         type="submit"
         label="Zaloguj się"
-        [loading]="isLoading"
+        [loading]="isLoading()"
         [disabled]="loginForm.invalid"
         styleClass="w-full"
       />

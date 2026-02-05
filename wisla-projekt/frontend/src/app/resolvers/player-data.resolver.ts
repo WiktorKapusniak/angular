@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { ResolveFn, Router } from '@angular/router';
 import { catchError, EMPTY, map, forkJoin } from 'rxjs';
-import { PlayerProfile, Player } from '../models/player.model';
+import { PlayerProfile, Player } from '../interfaces/player.model';
 import { PlayersService } from '../services/players.service';
 
 export const playerDataResolver: ResolveFn<{ player: Player; profile: PlayerProfile }> = (route, _state) => {
