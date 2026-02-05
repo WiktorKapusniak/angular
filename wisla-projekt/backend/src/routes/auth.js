@@ -68,4 +68,16 @@ router.post("/register", async (req, res) => {
   }
 });
 
+router.post("/verify-token", (req, res) => {
+  const { token } = req.body;
+  if (!token) {
+    return res.status(400).json({ message: "Token is required" });
+  }
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    return res.json({ valid: true, decoded });
+  } catch (err) {
+    return res.status(401).json({ valid: false, message: "Invalid token" });
+  }
+});
 module.exports = router;

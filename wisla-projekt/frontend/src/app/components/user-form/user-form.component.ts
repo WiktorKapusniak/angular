@@ -94,9 +94,9 @@ export class UserFormComponent implements OnInit {
           this.isLoading = false;
           void this.router.navigate(['/auth/login']);
         },
-        error: (err: { error?: { message?: string } }) => {
+        error: (err: { message: string }) => {
           this.isLoading = false;
-          this.errorMessage = err.error?.message || 'Błąd rejestracji. Sprawdź dane i spróbuj ponownie.';
+          this.errorMessage = err.message || 'Błąd rejestracji. Sprawdź dane i spróbuj ponownie.';
           console.error('Błąd rejestracji:', err);
         },
       });
@@ -123,9 +123,9 @@ export class UserFormComponent implements OnInit {
           next: (_response) => {
             this.isLoading = false;
           },
-          error: (err: { error?: { message?: string } }) => {
+          error: (err: { message: string }) => {
             this.isLoading = false;
-            this.errorMessage = err.error?.message || 'Błąd aktualizacji profilu. Sprawdź dane i spróbuj ponownie.';
+            this.errorMessage = err.message || 'Błąd aktualizacji profilu. Sprawdź dane i spróbuj ponownie.';
             console.error('Błąd aktualizacji profilu:', err);
           },
         });

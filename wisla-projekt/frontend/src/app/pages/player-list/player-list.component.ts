@@ -9,6 +9,7 @@ import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { Select } from 'primeng/select';
 import { FormsModule } from '@angular/forms';
 import { CheckboxModule } from 'primeng/checkbox';
+import { ToastrService } from 'ngx-toastr';
 
 type PlayersByPosition = Partial<Record<string, Player[]>>;
 
@@ -29,6 +30,7 @@ type PlayersByPosition = Partial<Record<string, Player[]>>;
 export class PlayerListComponent implements OnInit {
   private playersService = inject(PlayersService);
   private router = inject(Router);
+  private toastr = inject(ToastrService);
 
   protected loading = signal(true);
 
@@ -130,9 +132,11 @@ export class PlayerListComponent implements OnInit {
         console.log(this.players());
         console.log(this.positions());
       },
-      error: (err) => {
+      error: (err: { message: string }) => {
         console.error('Error loading players:', err);
         this.loading.set(false);
+
+        this.toastr.error(err.message, 'Błąd ładowania');
       },
     });
   }

@@ -53,9 +53,9 @@ export class LoginComponent {
         void this.router.navigate(['/home']);
         this.toastr.success('Zalogowano pomyślnie!');
       },
-      error: (err: { error?: { message?: string } }) => {
+      error: (err: { message: string }) => {
         this.isLoading.set(false);
-        this.errorMessage.set(err.error?.message || 'Błąd logowania. Sprawdź dane i spróbuj ponownie.');
+        this.errorMessage.set(err.message || 'Błąd logowania. Sprawdź dane i spróbuj ponownie.');
         console.error('Błąd logowania:', err);
       },
     });

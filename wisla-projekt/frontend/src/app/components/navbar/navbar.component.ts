@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MenubarModule } from 'primeng/menubar';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { FormsModule } from '@angular/forms';
@@ -43,11 +43,11 @@ export class NavbarComponent implements OnInit {
       command: () => this.logout(),
     },
   ];
-  protected isDarkMode = signal<boolean>(false);
+  protected isDarkMode = false;
   protected navbarLogin = this.authService.navbarLogin;
   public ngOnInit(): void {
     const darkMode = localStorage.getItem('darkMode') === 'true';
-    this.isDarkMode.set(darkMode);
+    this.isDarkMode = darkMode;
 
     if (darkMode) {
       document.documentElement.classList.add('dark-mode');

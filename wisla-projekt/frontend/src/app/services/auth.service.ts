@@ -74,6 +74,10 @@ export class AuthService {
     localStorage.setItem('user_id', userId);
   }
 
+  public verifyToken(token: string): Observable<{ valid: boolean }> {
+    return this.http.post<{ valid: boolean }>(environment.url + '/api/auth/verify-token', { token });
+  }
+
   public login(loginData: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(environment.url + '/api/auth/login', loginData).pipe(
       tap((response) => {

@@ -1,4 +1,4 @@
-<div class="register-container">
+<div class="register-container" [class.register-mode]="modeSignal() === 'register'">
   <p-card class="register-card">
     <ng-template pTemplate="header">
       <div class="card-header">
